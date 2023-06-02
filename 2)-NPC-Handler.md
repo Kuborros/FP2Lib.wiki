@@ -1,3 +1,6 @@
+Classes within NPC package allow you to easily add new NPC characters into a game, without lots of code.
+They also ensure your NPC will be given a valid ID within the game.
+
 ## Usage
 
 An NPC can be registered by calling:
