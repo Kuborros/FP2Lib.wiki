@@ -3,7 +3,7 @@ They also ensure your NPC will be given a valid ID within the game.
 
 ## Usage
 
-An NPC can be registered by calling following methods on FP2Lib.NPC.npcHandler:
+An NPC can be registered by calling following methods on ``FP2Lib.NPC.npcHandler``:
 
 ```c#
 registerNPC(string uID, string Name, string Scene, GameObject Prefab, int Species, int Home, int DialogueTopics)
