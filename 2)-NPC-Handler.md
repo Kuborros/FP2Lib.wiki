@@ -72,7 +72,7 @@ Home ID's are:
 
 While creation of an assetbundle and npc prefab is outside the scope of this Readme, below are some very simplified steps:
 
-- If not yet done, decompile the game with [AssetRipper](https://github.com/AssetRipper/AssetRipper) - A [guide is available](https://github.com/Kuborros/FreedomManager/wiki/5)-Modding-Guide) on how to do so.
+- If not yet done, decompile the game with [AssetRipper](https://github.com/AssetRipper/AssetRipper) - A [guide is available](https://github.com/Kuborros/FreedomManager/wiki/5\)-Modding-Guide) on how to do so.
 - Create new working directory within Assets folder in the editor
 - Copy an existing NPC or create new object with FPHubNPC script, SpriteRenderer, and Animator
 - Edit the fields as needed, replace Animation Controller, Sprites, Dialogue, etc.
