@@ -1,0 +1,30 @@
+Save redirection is not exposed directly, as the user is meant to interact with it using Freedom Manager, or configuration file.
+
+By default, the redirection is disabled unless specifically enabled by the user, and a profile is selected.
+Once this is done, all save-related reads/writes will be redirected to a folder within the game's directory:
+
+```
+./Saves/ProfileX/
+```
+Where X is the current profile selected. Profiles are currently limited to **9** which in turn offers 90 possible saves (including profile 0 aka. original saves).
+
+Following settings are available:
+
+```
+[Save Redirection]
+
+## Enable save file redirection.
+# Setting type: Boolean
+# Default value: false
+Enabled = false
+
+## Makes JSON files more human-readable.
+# Setting type: Boolean
+# Default value: false
+Fancy Json = false
+
+## Select save redirection profile.
+# Setting type: Int32
+# Default value: 1
+Profile = 1
+```
