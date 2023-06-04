@@ -3,7 +3,7 @@ They also ensure your NPC will be given a valid ID within the game.
 
 ## Usage
 
-An NPC can be registered by calling following methods on ``FP2Lib.NPC.npcHandler``:
+An NPC can be registered by calling following methods on ``FP2Lib.NPC.NPCHandler``:
 
 ```c#
 registerNPC(string uID, string Name, string Scene, GameObject Prefab, int Species, int Home, int DialogueTopics)
@@ -79,3 +79,37 @@ While creation of an assetbundle and npc prefab is outside the scope of this Wik
 - Export assets and prefab into a new AssetBundle
 - Within your mod's code load the bundle with your preferred sync/async approach (for example. ``AssetBundle.LoadFromFile()``)
 - Register the NPC
+
+## Example code
+
+Following code will load an NPC prefab from file "mods/npc.assets", and instance them at Shuigang
+
+```c#
+
+    [BepInPlugin("com.author.fp2.modname", "ModName", "1.0.0")]
+    [BepInDependency("000.kuborro.libraries.fp2.fp2lib")]
+    [BepInProcess("FP2.exe")]
+    public class Plugin : BaseUnityPlugin
+    {
+        //AssetBundle
+        public static AssetBundle modBundle;
+        //NPC Prefab
+        public static GameObject npcObject;
+        private void Awake()
+        {
+            //AssetBundle loading logic
+            string assetPath = Path.Combine(Path.GetFullPath("."), "mods");
+            moddedBundle = AssetBundle.LoadFromFile(Path.Combine(assetPath, "npc.assets"));
+            if (moddedBundle == null)
+            {
+                //Bundle failed to load, or does not exist. It would be wise to abort here.
+                Logger.LogError("Asset bundle not found.");
+                return;
+            }
+            //Load the prefab
+            npcObject = moddedBundle.LoadAsset<GameObject>("NPC_Example");
+            //Register the NPC
+            NPCHandler.RegisterNPC("com.author.npcname", "Example NPC", "Shuigang", npcObject, FPCharacterSpecies.UNKNOWN, FPCharacterHome.UNKNOWN, 1);
+        }
+    }
+```
