@@ -70,7 +70,7 @@ Home ID's are:
 
 ## Setting up required prefab
 
-While creation of an assetbundle and npc prefab is outside the scope of this Readme, below are some very simplified steps:
+While creation of an assetbundle and npc prefab is outside the scope of this Wiki, below are some very simplified steps:
 
 - If not yet done, decompile the game with [AssetRipper](https://github.com/AssetRipper/AssetRipper) - A [guide is available](https://github.com/Kuborros/FreedomManager/wiki/5\)-Modding-Guide) on how to do so.
 - Create new working directory within Assets folder in the editor
