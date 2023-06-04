@@ -82,7 +82,7 @@ While creation of an assetbundle and npc prefab is outside the scope of this Wik
 
 ## Example code
 
-Following code will load an NPC prefab from file "mods/npc.assets", and instance them at Shuigang
+Following mod will load an NPC prefab from file "mods/npc.assets", and instance them at Shuigang
 
 ```c#
 
