@@ -24,11 +24,11 @@ bool RegisterNPC(string uID, string Name, string Scene, GameObject Prefab, FPCha
 If you want your NPC to appear in multiple scenes, but share the same ID, you can use following methods:
 
 ```c#
-bool RegisterNPCMultiScene(string uID, string Name, Dictionary<GameObject,string> Prefabs, FPCharacterSpecies Species, FPCharacterHome Home , int DialogueTopics)
+bool RegisterNPCMultiScene(string uID, string Name, Dictionary<string,GameObject> Prefabs, FPCharacterSpecies Species, FPCharacterHome Home , int DialogueTopics)
 
 ```
 As well as it's ``int`` based counterpart.
-Major difference here is, that you define multiple prefabs within ``Dictionary<GameObject,string> Prefabs``. Each set of key-value pair includes a prefab, and a scene name they are meant to be loaded in.
+Major difference here is, that you define multiple prefabs within ``Dictionary<string,GameObject> Prefabs``. Each set of key-value pair includes a prefab, and a scene name they are meant to be loaded in.
 
 *Scene names are not limited to Hubs*, and the library will instance a character into any level you put in. Mind you, that mileage might vary on some less typical stages.
 
