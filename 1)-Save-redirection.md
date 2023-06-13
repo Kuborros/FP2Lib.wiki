@@ -28,3 +28,6 @@ Fancy Json = false
 # Default value: 1
 Profile = 1
 ```
+
+Please note that changing these at runtime, *while supported*, is **not recommended** unless you specifically know when and why.
+For example, if you were to change the profile while on stage, the current save file will blindly overwrite its counterpart in said profile.
