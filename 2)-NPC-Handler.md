@@ -3,14 +3,14 @@ They also ensure your NPC will be given a valid ID within the game.
 
 ## Usage
 
-An NPC can be registered by calling following methods on ``FP2Lib.NPC.NPCHandler``:
+An simple NPC can be registered by calling following methods on ``FP2Lib.NPC.NPCHandler``:
 
 ```c#
-registerNPC(string uID, string Name, string Scene, GameObject Prefab, int Species, int Home, int DialogueTopics)
+bool RegisterNPC(string uID, string Name, string Scene, GameObject Prefab, int Species, int Home, int DialogueTopics)
 ```
 or:
 ```c#
-registerNPC(string uID, string Name, string Scene, GameObject Prefab, FPCharacterSpecies Species, FPCharacterHome Home, int DialogueTopics)
+bool RegisterNPC(string uID, string Name, string Scene, GameObject Prefab, FPCharacterSpecies Species, FPCharacterHome Home, int DialogueTopics)
 ```
 
 - uID - Your unique identifier for character. It's used internally to properly match character data between restarts. Set it to something unique.
@@ -20,6 +20,17 @@ registerNPC(string uID, string Name, string Scene, GameObject Prefab, FPCharacte
 - (Optional) Species - Species ID of your character.
 - (Optional) Home - ID of location listed as 'Home' of your character.
 - (Very, very recommended) DialogueTopics - Amount of dialogue topics your character has. Needs to be equal or higher to amount set in the Prefab. Fallback default will set a single dialogue if not defined, as it is required for minimal function.
+
+If you want your NPC to appear in multiple scenes, but share the same ID, you can use following methods:
+
+```c#
+bool RegisterNPCMultiScene(string uID, string Name, Dictionary<GameObject,string> Prefabs, FPCharacterSpecies Species, FPCharacterHome Home , int DialogueTopics)
+
+```
+As well as it's ``int`` based counterpart.
+Major difference here is, that you define multiple prefabs within ``Dictionary<GameObject,string> Prefabs``. Each set of key-value pair includes a prefab, and a scene name they are meant to be loaded in.
+
+*Scene names are not limited to Hubs*, and the library will instance a character into any level you put in. Mind you, that mileage might vary on some less typical stages.
 
 To ensure your mod doesnt load without the lib you can add a bepinex dependency:
 ```c#
