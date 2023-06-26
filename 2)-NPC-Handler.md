@@ -1,6 +1,8 @@
 Classes within NPC package allow you to easily add new NPC characters into a game, without lots of code.
 They also ensure your NPC will be given a valid ID within the game.
 
+**If you want to add a simple NPC without writing any C# code, head over to EzNPC guide!**
+
 ## Usage
 
 An simple NPC can be registered by calling following methods on ``FP2Lib.NPC.NPCHandler``:
