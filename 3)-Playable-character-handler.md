@@ -1,4 +1,4 @@
-# WORK IN PROGRESS - Inactive in current builds.
+# WORK IN PROGRESS 0.3.0 CONTENT - Inactive in current builds.
 
 
 Classes within Player package allow you to add new playable characters into a game, without lots of dedicated assembly patching.
