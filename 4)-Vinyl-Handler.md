@@ -1,12 +1,16 @@
 Classes within Vinyl package allow you to easily add new Vinyls, without lots of code. They also ensure your Vinyl will be given a valid ID within the game, and present in selected shops.
 
-## Usage
+## Usage 
 
 An Vinyl can be registered by calling following method on ``FP2Lib.Vinyl.VinylHandler``
 ```
 bool RegisterVinyl(string uid,string name,AudioClip track) <- Minimal form, will assume defaults
 bool RegisterVinyl(string uid,string name,AudioClip track, VAddToShop shop, int starCards, int crystalsPrice) <- Full
 ```
+Return value indicates if adding it was successful.
+Returns ``true`` on success.
+Value of ``false`` might imply a vinyl with this uid was already initialised.
+
 ``uid`` - unique identifier for the vinyl. Can be really any string, but try making it unique enough to avoid duplicates.
 
 ``name`` - Name shown in all the Menus, Shops, etc.
@@ -34,8 +38,9 @@ _Selecting any of the NPC merchants will also automatically assume you want the 
 If you need to access the Vinyl after it has been registered (maybe you want the already loaded AudioClip, or maybe to edit it) you can obtain a reference to the data object storing it using:
 
 ```
-VinylData GetVinylDataByName(string name)
+VinylData GetVinylDataByUid(string uid)
 ```
+Be aware that if you request a vinyl which does not exist, this method will return ``Null``.
 
 To ensure your mod doesnt load without the lib (and therefore explode horribly) you can add a bepinex dependency:
 
