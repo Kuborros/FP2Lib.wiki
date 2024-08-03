@@ -11,17 +11,17 @@ Return value indicates if adding it was successful.
 Returns ``true`` on success.
 Value of ``false`` might imply a badge with this uid was already initialised.
 
-``uid`` - unique identifier for the badge. Can be really any string, but try making it unique enough to avoid duplicates.
+* ``uid`` - unique identifier for the badge. Can be really any string, but try making it unique enough to avoid duplicates.
 
-``name`` - Name shown in all the Menus.
+* ``name`` - Name shown in all the Menus.
 
-``description`` - Description shown in-game.
+* ``description`` - Description shown in-game.
 
-``sprite`` - Sprite for the unlocked state of the badge.
+* ``sprite`` - Sprite for the unlocked state of the badge.
 
-``type`` - Colour of the badge in the locked state. Supported enum values are GOLD and SILVER, defaults to SILVER.
+* ``type`` - Colour of the badge in the locked state. Supported enum values are GOLD and SILVER, defaults to SILVER.
 
-``visible`` - Should the description of the badge be shown even when it's locked. Default value is ALWAYS.
+* ``visible`` - Should the description of the badge be shown even when it's locked. Default value is ALWAYS.
 
 _"Why enums and not booleans?"_ - the game technically fully supports ranges outside just 0 and 1, as the ``type`` field simply selects what background to pull from an array - so if that were to be extended, you might want to pass higher values. Hidden option also uses integer options, with place for expansion.
 
