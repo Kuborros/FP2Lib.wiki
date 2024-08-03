@@ -3,7 +3,7 @@ Classes within Badge package allow you to easily add new badges, without lots of
 ## Usage
 
 An Badge can be registered by calling following method on ``FP2Lib.Badge.BadgeHandler``
-```
+```c
 bool RegisterBadge(string uid, string name, string description, Sprite sprite) <- Minimal form, will assume defaults
 bool RegisterBadge(string uid, string name, string description, Sprite sprite, FPBadgeType type, FPBadgeVisible visibility) <- Full
 ```
@@ -26,7 +26,7 @@ Value of ``false`` might imply a badge with this uid was already initialised.
 _"Why enums and not booleans?"_ - the game technically fully supports ranges outside just 0 and 1, as the ``type`` field simply selects what background to pull from an array - so if that were to be extended, you might want to pass higher values. Hidden option also uses integer options, with place for expansion.
 
 To unlock the badge, after handling the logic needed to confirm it should be unlocked, you can use:
-```
+```c
 bool UnlockBadge(string uid)
 bool UnlockBadge(int id)
 ```
@@ -37,14 +37,14 @@ Method will return ``false`` if the badge is already unlocked, or does not exist
 
 If you need to access the Badge after it has been registered (for getting it's numeric id for example) you can obtain a reference to the data object storing it using:
 
-```
+```c
 BadgeData GetBadgeDataByUid(string uid)
 ```
 
 To ensure your mod doesnt load without the lib (and therefore explode horribly) you can add a bepinex dependency:
 
-```
-    [BepInDependency("000.kuborro.libraries.fp2.fp2lib")]
+```c#
+[BepInDependency("000.kuborro.libraries.fp2.fp2lib")]
 ```
 
 #### Technicalities:
