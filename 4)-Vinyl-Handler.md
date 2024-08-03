@@ -4,13 +4,16 @@ Classes within Vinyl package allow you to easily add new Vinyls, without lots of
 
 An Vinyl can be registered by calling following method on ``FP2Lib.Vinyl.VinylHandler``
 ```
-bool RegisterVinyl(string name,AudioClip track, VAddToShop shop)
+bool RegisterVinyl(string uid,string name,AudioClip track) <- Minimal form, will assume defaults
+bool RegisterVinyl(string uid,string name,AudioClip track, VAddToShop shop, int starCards, int crystalsPrice) <- Full
 ```
-name - Name shown in all the Menus, Shops, etc.
+``uid`` - unique identifier for the vinyl. Can be really any string, but try making it unique enough to avoid duplicates.
 
-track - AudioClip of the track for the vinyl.
+``name`` - Name shown in all the Menus, Shops, etc.
 
-shop - value from enum selecting the shop you want your vinyl to appear. Valid values are:
+``track`` - AudioClip of the track for the vinyl.
+
+``shop`` - value from enum selecting the shop you want your vinyl to appear. Valid values are:
 
 ```
         None, //Do not add it to shops (for Vinyls you want to put in stages!)
@@ -20,7 +23,12 @@ shop - value from enum selecting the shop you want your vinyl to appear. Valid v
         Fawnstar //Paradise Prime merchant
 ```
 
-Selecting any of the NPC merchants will also automatically assume you want the item to be present in classic mode shop (as they are not accessible there)
+``starCards`` - How many stages player has to complete to unlock the vinyl in respective shop. Has no effect when shops are disabled.
+
+``crystalsPrice`` - How many crystals will the vinyl cost in selected shops.
+
+
+_Selecting any of the NPC merchants will also automatically assume you want the item to be present in classic mode shop (as they are not accessible there)._
 
 If you need to access the Vinyl after it has been registered (maybe you want the already loaded AudioClip, or maybe to edit it) you can obtain a reference to the data object storing it using:
 
@@ -28,10 +36,14 @@ If you need to access the Vinyl after it has been registered (maybe you want the
 VinylData GetVinylDataByName(string name)
 ```
 
-
 To ensure your mod doesnt load without the lib (and therefore explode horribly) you can add a bepinex dependency:
 
 ```
     [BepInDependency("000.kuborro.libraries.fp2.fp2lib")]
 ```
 
+#### Technicalities:
+
+Local database of ids is stored withing VinylStore.json file in the Bepinex config dir.
+
+This data is used to show vinyls even when the mod is removed, to avoid corrupting save files on mod removal. While the library will account for manual edits to the file, it is very ill-advised to edit it by hand.
