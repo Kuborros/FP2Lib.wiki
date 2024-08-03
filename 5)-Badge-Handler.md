@@ -1,8 +1,8 @@
-Classes within Vinyl package allow you to easily add new Vinyls, without lots of code. They also ensure your Vinyl will be given a valid ID within the game, and present in selected shops.
+Classes within Badge package allow you to easily add new badges, without lots of code. They also ensure your Vinyl will be given a valid ID within the game, and present in selected shops.
 
 ## Usage
 
-An Badge can be registered by calling following method on ``FP2Lib.Vinyl.VinylHandler``
+An Badge can be registered by calling following method on ``FP2Lib.Badge.BadgeHandler``
 ```
 bool RegisterBadge(string uid, string name, string description, Sprite sprite) <- Minimal form, will assume defaults
 bool RegisterBadge(string uid, string name, string description, Sprite sprite, FPBadgeType type, FPBadgeVisible visibility) <- Full
