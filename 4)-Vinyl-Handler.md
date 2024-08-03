@@ -3,7 +3,7 @@ Classes within Vinyl package allow you to easily add new Vinyls, without lots of
 ## Usage 
 
 An Vinyl can be registered by calling following method on ``FP2Lib.Vinyl.VinylHandler``
-```
+```c
 bool RegisterVinyl(string uid,string name,AudioClip track) <- Minimal form, will assume defaults
 bool RegisterVinyl(string uid,string name,AudioClip track, VAddToShop shop, int starCards, int crystalsPrice) <- Full
 ```
@@ -19,7 +19,7 @@ Value of ``false`` might imply a vinyl with this uid was already initialised.
 
 ``shop`` - value from enum selecting the shop you want your vinyl to appear. Valid values are provided below. If not provided, it will default to ``Naomi``.
 
-```
+```c
         None, //Do not add it to shops (for Vinyls you want to put in stages!)
         ClassicOnly, //Only place in classic mode shop (if you want to give it during story!)
         Naomi, //Battlesphere Vinyl Venue
@@ -37,15 +37,15 @@ _Selecting any of the NPC merchants will also automatically assume you want the 
 
 If you need to access the Vinyl after it has been registered (maybe you want the already loaded AudioClip, or maybe to edit it) you can obtain a reference to the data object storing it using:
 
-```
+```c
 VinylData GetVinylDataByUid(string uid)
 ```
 Be aware that if you request a vinyl which does not exist, this method will return ``Null``.
 
 To ensure your mod doesnt load without the lib (and therefore explode horribly) you can add a bepinex dependency:
 
-```
-    [BepInDependency("000.kuborro.libraries.fp2.fp2lib")]
+```c#
+[BepInDependency("000.kuborro.libraries.fp2.fp2lib")]
 ```
 
 #### Technicalities:
