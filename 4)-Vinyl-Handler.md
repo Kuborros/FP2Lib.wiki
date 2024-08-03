@@ -11,13 +11,13 @@ Return value indicates if adding it was successful.
 Returns ``true`` on success.
 Value of ``false`` might imply a vinyl with this uid was already initialised.
 
-``uid`` - unique identifier for the vinyl. Can be really any string, but try making it unique enough to avoid duplicates.
+* ``uid`` - unique identifier for the vinyl. Can be really any string, but try making it unique enough to avoid duplicates.
 
-``name`` - Name shown in all the Menus, Shops, etc.
+* ``name`` - Name shown in all the Menus, Shops, etc.
 
-``track`` - AudioClip of the track for the vinyl.
+* ``track`` - AudioClip of the track for the vinyl.
 
-``shop`` - value from enum selecting the shop you want your vinyl to appear. Valid values are provided below. If not provided, it will default to ``Naomi``.
+* ``shop`` - value from enum selecting the shop you want your vinyl to appear. Valid values are provided below. If not provided, it will default to ``Naomi``.
 
 ```c
         None, //Do not add it to shops (for Vinyls you want to put in stages!)
@@ -28,9 +28,9 @@ Value of ``false`` might imply a vinyl with this uid was already initialised.
         All //All of the above NPC
 ```
 
-``starCards`` - How many stages player has to complete to unlock the vinyl in respective shop. Has no effect when shops are disabled. Default value is ``0``, meaning always available.
+* ``starCards`` - How many stages player has to complete to unlock the vinyl in respective shop. Has no effect when shops are disabled. Default value is ``0``, meaning always available.
 
-``crystalsPrice`` - How many crystals will the vinyl cost in selected shops. The default value is ``300`` which is the price for vinyls in the base game.
+* ``crystalsPrice`` - How many crystals will the vinyl cost in selected shops. The default value is ``300`` which is the price for vinyls in the base game.
 
 
 _Selecting any of the NPC merchants will also automatically assume you want the item to be present in classic mode shop (as they are not accessible there)._
