@@ -13,7 +13,7 @@ bool RegisterVinyl(string uid,string name,AudioClip track, VAddToShop shop, int 
 
 ``track`` - AudioClip of the track for the vinyl.
 
-``shop`` - value from enum selecting the shop you want your vinyl to appear. Valid values are:
+``shop`` - value from enum selecting the shop you want your vinyl to appear. Valid values are provided below. If not provided, it will default to ``Naomi``.
 
 ```
         None, //Do not add it to shops (for Vinyls you want to put in stages!)
@@ -21,11 +21,12 @@ bool RegisterVinyl(string uid,string name,AudioClip track, VAddToShop shop, int 
         Naomi, //Battlesphere Vinyl Venue
         Digo, //Adventure Square merchant
         Fawnstar //Paradise Prime merchant
+        All //All of the above NPC
 ```
 
-``starCards`` - How many stages player has to complete to unlock the vinyl in respective shop. Has no effect when shops are disabled.
+``starCards`` - How many stages player has to complete to unlock the vinyl in respective shop. Has no effect when shops are disabled. Default value is ``0``, meaning always available.
 
-``crystalsPrice`` - How many crystals will the vinyl cost in selected shops.
+``crystalsPrice`` - How many crystals will the vinyl cost in selected shops. The default value is ``300`` which is the price for vinyls in the base game.
 
 
 _Selecting any of the NPC merchants will also automatically assume you want the item to be present in classic mode shop (as they are not accessible there)._
