@@ -189,5 +189,6 @@ Each character is given a file in this directory.
 This data is used to identify characters even when the mod is removed, to avoid corrupting save files on mod removal.
 For example, this lets us tell the player what character this file belonged to and instruct them to reinstall the mod in order to play it.
 
-
 While the library will account for manual edits to the files (and for missing ones), it is extremely ill-advised to edit them by hand - deleting the file will delete the 'reservation' a given character has over the player id. Another mod can then claim it, causing possible issues. Creating gaps in player id order might generate unintended behaviour (invisible to the player in most cases).
+
+When a file with id of a character that is not installed is loaded, the file menu will prevent the player from loading it (as otherwise they would enter the cursed realm of unspecified behaviours). If the .json file for that character id is missing, this protection will still fire, but will not be able to tell the player which character this file belonged to.
