@@ -152,7 +152,7 @@ public Sprite[] airSprites;
 
 ``characterSelectPrefab`` is the GameObject used in the character select wheel. You will likely want to build it in Unity Editor, and not in code.
 It consists out of following elements:
-* Sprite Renderer - set your sprite there!
+* Sprite Renderer - set your sprite there! Material should be Sprites/Default.
 
 * MenuCharacterWheel (Script)
 ```
@@ -160,3 +160,10 @@ Set Starting pos. to x:320 y:-160
 and Distance to x:160 y:16
 Rotation offset is set at runtime, so you can keep it at 0.
 ```
+
+``prefab`` is your player character object! It _really_ should be made in Unity Editor.
+It needs following components:
+
+* Sprite Renderer - set your editor preview sprite there! Material should be Sprites/Default.
+* Animator - set your animator here.
+* FPPlayer (Script) - All the character variables, outside of this guide's scope. The character ID field will be overwritten at runtime, you might wish to set it to something like 5 however.
