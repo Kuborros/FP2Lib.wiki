@@ -1,12 +1,12 @@
 Classes within Player package allow you to add new playable characters into a game, without lots of dedicated assembly patching.
 They also ensure your character will be given a valid ID within the game, preventing conflicts and possible save corruption.
 
-#### Why this, and not my own code?
+### Why this, and not my own code?
 Using a shared library has a lot of benefits, and much less downsides than everyone writing their own code.
 
-* For one, most of the hard work was already done for you - adding characters to arrays, setting up save files, coercing parts of the game to accept more characters, etc.
-* Additionally it avoids the issue of mod conflicts - all the hooks are centralised and handle every character mod together, lowering the chances of multiple hooks conflicting.
-* Finally, the library code allows you not to worry about runtime id of your character - no fear of another mod yoinking the same id and now both of you being broken.
+* For one, **most of the hard work was already done for you** - adding characters to arrays, setting up save files, coercing parts of the game to accept more characters, etc. All handled automatically, you just need to code things specific for _your_ character.
+* Additionally it avoids the issue of mod conflicts - all the hooks are centralised and handle every character mod together, lowering the chances of multiple hooks conflicting. Two mods trying to patch one ``switch`` case in Assembly doesn't end well (for one of them).
+* Finally, the library code allows you not to worry about runtime id of your character - no fear of another mod yoinking the same id and now both of you being broken. Everyone gets assigned an id, which remains persistent in user's install - removing a mod still retains data about it, ensuring someone else will not try to use that now 'empty' slot, and end up with a bunch of mangled saves from the previous id owner. (_Users can elect to wipe this local 'cache', but they do so on their own risk_)
 
 The downsides are two, if you consider these as downsides at least...:
 * Library code might be restricting if you wish to pull of very complicated stunts. I know it. It's designed to allow simpler character mods to work without learning how to hack IL Assembly. 
