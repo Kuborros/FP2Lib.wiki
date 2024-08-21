@@ -8,7 +8,7 @@ Using a shared library has a lot of benefits, and much less downsides than every
 * Additionally it avoids the issue of mod conflicts - all the hooks are centralised and handle every character mod together, lowering the chances of multiple hooks conflicting. Two mods trying to patch one ``switch`` case in Assembly doesn't end well (for one of them).
 * Finally, the library code allows you not to worry about runtime id of your character - no fear of another mod yoinking the same id and now both of you being broken. Everyone gets assigned an id, which remains persistent in user's install - removing a mod still retains data about it, ensuring someone else will not try to use that now 'empty' slot, and end up with a bunch of mangled saves from the previous id owner. (_Users can elect to wipe this local 'cache', but they do so on their own risk_)
 
-The downsides are two, if you consider these as downsides at least...:
+The downsides are two, if you consider these as downsides at least:
 * Library code might be restricting if you wish to pull of very complicated stunts. I know it. It's designed to allow simpler character mods to work without learning how to hack IL Assembly. 
 I do however support you registering a 'skeleton' of a character (uid and name) which will be assigned ID within the library and treated as not loaded mod. You will then need to poke the public array in ``PatchMenuFile`` to set your character as available. From there you are free to handle everything yourself - just be wary that many methods have hooks in them.
 
