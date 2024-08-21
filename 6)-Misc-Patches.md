@@ -9,3 +9,7 @@ In-game previews will scale the image down to required size.
 Included is a patch which fixes a typo within unused part of game's code handling the upgrade of player's potion slots.
 In base game, any size of the upgrade above 0 is improperly treated as level 1 upgrade. This library fixes it, so level 2 upgrade is properly treated as such. 
 The code is never used by default, as player has no way to upgrade the potion slots (at the time of writing), however mods attempting to use it would have encountered mentioned issue.
+
+## Missing Potion/Item fix
+
+Some mods manually add extra potions and items into the game. Due to an oversight in game's code, removing a mod like this will cause the save menu to break, rendering it unusable. The sanitization code the game comes with runs just a tad bit too late, and is prevented from running by the menu object breaking before it's called. This fix catches the exception and cleans up the state, to then rerun the menu code - with the fixed state the game's code will finish the job of fixing missing items to proper state.
