@@ -180,3 +180,14 @@ It needs following components:
 * Sprite Renderer - set your editor preview sprite there! Material should be Sprites/Default.
 * Animator - set your animator here.
 * FPPlayer (Script) - All the character variables, outside of this guide's scope. The character ID field will be overwritten at runtime, you might wish to set it to something like 5 however.
+
+#### Technicalities:
+
+Local database of ids is stored withing CharaLibStore directory in the Bepinex config dir.
+Each character is given a file in this directory.
+
+This data is used to identify characters even when the mod is removed, to avoid corrupting save files on mod removal.
+For example, this lets us tell the player what character this file belonged to and instruct them to reinstall the mod in order to play it.
+
+
+While the library will account for manual edits to the files (and for missing ones), it is extremely ill-advised to edit them by hand - deleting the file will delete the 'reservation' a given character has over the player id. Another mod can then claim it, causing possible issues. Creating gaps in player id order might generate unintended behaviour (invisible to the player in most cases).
