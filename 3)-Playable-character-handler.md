@@ -1,12 +1,162 @@
-# WORK IN PROGRESS 0.3.0 CONTENT - Inactive in current builds.
-
-
 Classes within Player package allow you to add new playable characters into a game, without lots of dedicated assembly patching.
 They also ensure your character will be given a valid ID within the game, preventing conflicts and possible save corruption
 
 ## Usage
 
 A playable character can be registered by calling following methods on ``FP2Lib.Player.PlayerHandler``:
+```c#
+/// Returns true on successful run.
+bool RegisterPlayableCharacterDirect(PlayableChara character)
+```
+This method expects already prepared ``PlayableChara`` object, unlike the other Registerx functions of the library. This is caused by the fact that a player object requires _much much more_ data than an NPC or Vinyl.
 
+The character object requires following fields to be filled:
+```c#
+// Unique Identifier string - unique id of your Character. Some string that is unique and specific to your mod
+/// Any value is fine, but i would recommend some longer name to avoid conflicts. "author.character" will do.
+/// Very important as that's how everything internally identifies your character by. Avoid weird characters that will break JSON encoding and such.
+string uid;
 
-blah
+/// Character's name
+string Name = "";
+
+/// Tutorial scene name. Can be any of the built-in ones, but all non-Lilac ones require character-specific attacks to proceed.
+/// Can be a name of a custom scene loaded by the mod. As long as it has all the flags marking it as tutorial, all will behave as intended.
+/// Defaults to tested working Lilac tutorial. Keep it so if you don't have your own.
+public string TutorialScene = "Tutorial1";
+
+/// Description field for "SOMETHING Type". (RANGED Type, EXPLORER Type, etc.)
+public string characterType;
+
+/// First button skill
+public string skill1;
+
+/// Second button skill
+public string skill2;
+
+/// Third button skill
+public string skill3;
+
+/// Fourth button skill
+public string skill4;
+
+/// Airship to use on world map
+/// 0 - Zao's Aiship, 1 - Cargo Airship,
+/// If you add your own sprites to the array, set this to their index.
+public int airshipSprite = 0;
+
+/// Should the mod use it's own code and objects for all the cutscene, stage dialogue, and activator logic. 
+/// Enabling this disables automatic rerouting of all these functions to character selected in eventActivatorCharacter.
+/// Use only if you know what you are doing - there are only basic checks in place, and if you don't add the needed array elements there will be red all over your console window.
+ bool useOwnCutsceneActivators;
+
+/// Should the character be listed in Adventure Mode character select. Disabling this will remove them from the wheel - preexisting Adventure save files will not be locked out.
+bool enabledInAventure;
+
+/// Method delegate which will get called on <c>Action_Character_AirMoves</c> in <c>FPPlayer</c>
+/// Perform all your airtime player logic here.
+Action AirMoves;
+
+/// Method delegate which will get called on <c>Action_Character_GroundMoves</c> in <c>FPPlayer</c>
+/// Perform all your grounded player logic here. Reference existing code for other characters to get the idea what will be needed.
+Action GroundMoves;
+
+/// Method delegate which will get called on ItemPickup in ItemFuel.
+/// Perform the code related to the powerup logic here. 
+Action ItemFuelPickup;
+
+/// Method delegate called when useOwnCutsceneActivators is enabled, and FPEventSequence fires it's event start logic.
+/// Use this to run your own event logic. Spawn a new sequence, edit the current, anything is possible with enough code!
+/// Current instance of FPEventSequence the method was fired in is provided for convenienience as first method argument.
+Action<FPEventSequence> EventSequenceStart;
+
+/// <summary>
+/// ID of the *built-in* character (don't try modded ones, i can tell you right now _it will break_) which we should pretend to be for all of the event/cutscene/dialogue logic.
+/// Not used if useOwnCutsceneActivators is set to True.      
+FPCharacterID eventActivatorCharacter;
+
+/// Gender of your character, for purpose of dialogue and other mod logic. 
+/// Defaults to Non-Binary, which implies avoiding gendered pronouns.
+CharacterGender Gender;
+
+/// Character profile picture shown in File Select, Menu, and Pause screen
+Sprite profilePic;
+
+/// Big Sprite, same as used on character select wheel. While wheel calls the sprite from provided prefab, this gives easier access to the sprite itself, in case one plans to emulate the beta era cutscenes.
+Sprite keyArtSprite;
+
+/// Big Sprite used in the credits.
+Sprite endingKeyArtSprite;
+
+/// Sprite containing the name and "The something" for your character (eg. Lilac The Dragon).
+Sprite charSelectName;
+
+/// Sprite for being stuck in Acrabelle's Pie. Must contain the pie.
+Sprite piedSprite;
+
+/// Sprite for being damaged in Acrabelle's Pie. Must contain the pie.
+Sprite piedHurtSprite;
+
+/// Sprite used for Zaoland baseball. Must contain the ball itself as well.
+Sprite zaoBaseballSprite;
+
+/// Sprite used for Fuel Powerup. Despite the name, this can be coded to do basically anything to the character, so be creative!
+Sprite itemFuel;
+
+/// Sprite shown next to character name in World Map's pause screen.
+Sprite worldMapPauseSprite;
+
+/// 3 Frames for live icon animation. Frame 0 is shown for most of the time, frames 1 and 2 are used for the blinking animation.
+/// Frame 0 is also used for all the locations where icon of your character is shown (Menus, Arena Race, Shops, Character Select, File Menu, etc.)
+Sprite[] livesIconAnim;
+/// World Map idle animation. Recommended sprites: 7. Can be any number higher than 1.
+Sprite[] worldMapIdle;
+/// World Map walking animation. Recommended sprites: 2+. Can be any number higher than 1.
+Sprite[] worldMapWalk;
+
+/// Animator for Saga block capturing the player. It has to include animation called "TrapPlayer" which plays your character being trapped.
+RuntimeAnimatorController sagaBlock;
+/// Animator for Syntax Saga block capturing the player. It has to include animation called "TrapPlayer" which plays your character being trapped.
+RuntimeAnimatorController sagaBlockSyntax;
+
+/// Music track to play at the end of the stage. Consider adding it as a vinyl too!
+AudioClip resultsTrack;
+/// Music track to play during the credits.
+AudioClip endingTrack;
+
+//Following objects will be explained in more detail below:
+
+/// MenuPhotoPose object with all your photo pose sprites set-up.
+MenuPhotoPose menuPhotoPose;
+/// Game object containing your playable character's Character Select Wheel Prefab.
+GameObject characterSelectPrefab;
+/// Game object containing your playable FPPlayer character prefab.
+GameObject prefab;
+/// Asset Bundle containing all the character data
+AssetBundle dataBundle;
+```
+
+You can easily construct the object in c# using following structure:
+```c#
+new PlayableChara() {
+    field = value,
+    field2 = value
+};
+```
+
+``MenuPhotoPose`` is a in-game object used for photo mode. In it's empty form it will perform most basic function of not crashing the game, however you might wish to fill it's following arrays with sprites you want in photo mode:
+```c#
+public Sprite[] groundSprites;
+public Sprite[] airSprites;
+```
+
+``characterSelectPrefab`` is the GameObject used in the character select wheel. You will likely want to build it in Unity Editor, and not in code.
+It consists out of following elements:
+* Sprite Renderer - set your sprite there!
+
+* MenuCharacterWheel (Script)
+```
+Set Starting pos. to x:320 y:-160
+and Distance to x:160 y:16
+Rotation offset is set at runtime, so you can keep it at 0.
+```
