@@ -10,7 +10,7 @@ Where X is the current profile selected. Profiles are currently limited to **9**
 
 Following settings are available:
 
-```
+```ini
 [Save Redirection]
 
 ## Enable save file redirection.
