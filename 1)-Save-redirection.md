@@ -8,6 +8,9 @@ Once this is done, all save-related reads/writes will be redirected to a folder 
 ```
 Where X is the current profile selected. Profiles are currently limited to **9** which in turn offers 90 possible saves (including profile 0 aka. original saves).
 
+A special ``Profile0`` folder is also provided for storing extra data related to 'default' set of files in ``%appdata%``.
+You can use ``GameInfo.getProfilePath()`` to get a path to a directory where you are free to keep profile-specific configs.
+
 Following settings are available:
 
 ```ini
