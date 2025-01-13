@@ -61,10 +61,14 @@ public int airshipSprite = 0;
 /// Should the mod use it's own code and objects for all the cutscene, stage dialogue, and activator logic. 
 /// Enabling this disables automatic rerouting of all these functions to character selected in eventActivatorCharacter.
 /// Use only if you know what you are doing - there are only basic checks in place, and if you don't add the needed array elements there will be red all over your console window.
- bool useOwnCutsceneActivators;
+bool useOwnCutsceneActivators;
 
 /// Should the character be listed in Adventure Mode character select. Disabling this will remove them from the wheel - preexisting Adventure save files will not be locked out.
 bool enabledInAventure;
+
+
+/// Should the character be listed in Classic Mode character select. Good for characters you want injected into game code, but not available to manually choose. (Defaults to true)
+public bool enabledInClassic
 
 /// Method delegate which will get called on <c>Action_Character_AirMoves</c> in <c>FPPlayer</c>
 /// Perform all your airtime player logic here.
