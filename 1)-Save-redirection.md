@@ -33,4 +33,8 @@ Profile = 1
 ```
 
 Please note that changing these at runtime, *while supported*, is **not recommended** unless you specifically know when and why.
-For example, if you were to change the profile while on stage, the current save file will blindly overwrite its counterpart in said profile.
+For example, if you were to change the profile while on stage, *the current save file will blindly overwrite its counterpart in newly selected profile*.
+
+If you want to, for example, implement your own save redirection for the mod you would want to disable the redirect at the very launch of the game and run your code instead. 
+
+Other option would be - if there is interest in such - a refactor of this functionality to accept mods requesting their own redirect. Contributions in this field are welcome, and should be a fairly easy first issue for anyone wishing to do so :).
