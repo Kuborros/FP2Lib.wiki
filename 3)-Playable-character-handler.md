@@ -187,6 +187,8 @@ It needs following components:
 
 #### Technicalities:
 
+This code is heavily based on my previous work in Spade Mod. As such, i might have missed some useful features or other details. Feel free to contribute!
+
 Local database of ids is stored withing CharaLibStore directory in the Bepinex config dir.
 Each character is given a file in this directory.
 
