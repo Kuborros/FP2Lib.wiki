@@ -13,6 +13,7 @@ The downsides are two, if you consider these as downsides at least:
 I do however support you registering a 'skeleton' of a character (uid and name) which will be assigned ID within the library and treated as not loaded mod. You will then need to poke the public array in ``PatchMenuFile`` to set your character as available. From there you are free to handle everything yourself - just be wary that many methods have hooks in them.
 
 * _It's just me coding it._ I will admit i am not a C# expert, as it's not the programming language i commonly used before modding FP2. As such, if i make any coding mistakes they will affect all mods using this feature. I test every release with a pre-made set of save files containing different game states, simulated corruption, and non-existent characters, but something might always slip the testing. I will do my best to fix it, if reported.
+I am open to contributions, especially in this section of the code! :3
 
 ## Usage
 
