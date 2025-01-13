@@ -1,4 +1,4 @@
-Classes within Badge package allow you to easily add new badges, without lots of code. They also ensure your Vinyl will be given a valid ID within the game, and present in selected shops.
+Classes within Badge package allow you to easily add new badges, without lots of code. They also ensure your Badge will be given a valid ID within the game and be present in selected shops.
 
 ## Usage
 
