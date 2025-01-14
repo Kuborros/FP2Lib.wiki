@@ -169,7 +169,7 @@ public Sprite[] airSprites;
 
 ``characterSelectPrefab`` is the GameObject used in the character select wheel. You will likely want to build it in Unity Editor, and not in code.
 It consists out of following elements:
-* Sprite Renderer - set your sprite there! Material should be Sprites/Default.
+* Sprite Renderer - set your sprite there! Material should be Sprites/Default. Layer should be FG Plane A.
 
 * MenuCharacterWheel (Script)
 ```
