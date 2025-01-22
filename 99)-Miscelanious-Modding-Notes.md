@@ -20,6 +20,7 @@
 - Loading custom levels from here will require tackling ``MenuWorldMapConfirm`` - this is what *actually* sends you off to a stage, the world map itself (``MenuWorldMap``) only provides destination id number. That number is then used with ``string[] hubSceneToLoad`` to find the scene name. Reserve ids for stages too maybe??? That would also ensure order in the save file. Missing levels can be replaced with ``ErrorScene`` to trigger a failsave. Bunch of other arrays in this class also use the id to display the stage preview, play intro cutscenes, and such.
 - HUBs use separate array of ids!! Functionally same. These ids are also connected to quickshop arrays, and pull what shops to set up.
 - Stage IDs in the markers need to be unique! Otherwise issues will arise!
+- You very much want to use stage id's higher than default ones. While you could patch the code to load your stages with same id's as defaults, you will also have to then patch out all story logic.
 
 
 (1): Types and examples:
