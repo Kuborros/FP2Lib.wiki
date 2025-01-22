@@ -8,6 +8,7 @@
 - Roads wont draw if unlock requirement for path is 0.
 - However, every other marker should have the requirement set to 0. Game WILL draw the road twice (both ways) otherwise, so plan carefuly.
 - To make invisible road marker character won't stop at, add a node with "Skip if locked", type NONE, Skip X values identical to the destinations set. Unused skips need -1!
+- While walking over invis tiles, the 'direction' is the button player pressed at the first node in the chain. Therefore every element of the chain **needs** to have path for that direction set, even if _visually it's another way_. The game will properly render it, identical destinations skip drawing path.
 - Stage ID field loads data from ancient array in FPSaveManager. Custom stages will need to be appended there (or maybe patch in a separate list of custom levels?)
 - Map ID works on exits, sends to map with that ID.
 - Map ID 0 seems to contain broken planet map/debug warp room. None of destinations are set, roads pull map assets from early development.
@@ -15,7 +16,9 @@
   Maybe reuse these fields for mod data? Like level UID??
 - Use brain when naming nodes - preferably follow the naming style of other maps: <Type of marker> <Number in the marker array>. This will make finding them much much easier.
 - Destination map ID's are stored in level data, save files, and other locations - modded world maps will need to either have some way to reserve their ID (another fp2lib feature??), or build custom scene for their map - in which case a hook in level exit logic will be needed to redirect the player to custom world map + code to handle cross-map exits.
-- Loading custom levels from here will require tackling ``MenuWorldMapConfirm`` - this is what *actually* sends you off to a stage, the world map itself (``MenuWorldMap``) only provides destination id number. That number is then used with ``string[] hubSceneToLoad`` to find the scene name. Reserve ids for stages too maybe??? That would also ensure order in the save file. Missing levels can be replaced with ``ErrorScene`` to trigger a failsave.
+- Loading custom levels from here will require tackling ``MenuWorldMapConfirm`` - this is what *actually* sends you off to a stage, the world map itself (``MenuWorldMap``) only provides destination id number. That number is then used with ``string[] hubSceneToLoad`` to find the scene name. Reserve ids for stages too maybe??? That would also ensure order in the save file. Missing levels can be replaced with ``ErrorScene`` to trigger a failsave. Bunch of other arrays in this class also use the id to display the stage preview, play intro cutscenes, and such.
+- HUBs use separate array of ids!! Functionally same. These ids are also connected to quickshop arrays, and pull what shops to set up.
+- Stage IDs in the markers need to be unique! Otherwise issues will arise!
 
 
 (1): Types and examples:
