@@ -8,7 +8,7 @@
 - Roads wont draw if unlock requirement for path is 0.
 - However, every other marker should have the requirement set to 0. Game WILL draw the road twice (both ways) otherwise, so plan carefuly.
 - To make invisible road marker character won't stop at, add a node with "Skip if locked", type NONE, Skip X values identical to the destinations set. Unused skips need -1!
-- While walking over invis tiles, the 'direction' is the button player pressed at the first node in the chain. Therefore every element of the chain **needs** to have path for that direction set, even if _visually it's another way_. The game will properly render it, identical destinations skip drawing path.
+- While walking over invis tiles, the 'direction' is the button player pressed at the first node in the chain. Therefore every element of the chain **needs** to have path for that one direction set, even if _visually it's another direction_. The game will properly render it, identical destinations skip drawing path. Failure to set it will render the player stuck.
 - Stage ID field loads data from ancient array in FPSaveManager. Custom stages will need to be appended there (or maybe patch in a separate list of custom levels?)
 - Map ID works on exits, sends to map with that ID.
 - Map ID 0 seems to contain broken planet map/debug warp room. None of destinations are set, roads pull map assets from early development.
