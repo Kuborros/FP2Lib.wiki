@@ -2,7 +2,7 @@
 
 ### Once the given part is properly documented, the respective section will be turned into a guide, or a proper wiki page.
 
-#### World map notes
+#### Adventure World Map notes
 
 - To disable path set direction to -1, Otherwise set id of destination in direction fields
 - Roads wont draw if unlock requirement for path is 0.
@@ -14,6 +14,7 @@
 - Stage markers need to contain name, and 2 unused values - Type (1) and par time (not to be confused with actual par time the game uses).
   Maybe reuse these fields for mod data? Like level UID??
 - Use brain when naming nodes - preferably follow the naming style of other maps: <Type of marker> <Number in the marker array>. This will make finding them much much easier.
+- Map ID's are stored in level data, save files, and other locations - modded world maps will need to either have some way to reserve their ID (another fp2lib feature??), or build custom scene for their map - in which case a hook in level exit logic will be needed to redirect the player to custom world map + code to handle cross-map exits.
 
 
 (1): Types and examples:
