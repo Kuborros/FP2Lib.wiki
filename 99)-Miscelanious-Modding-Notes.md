@@ -4,6 +4,7 @@
 
 #### Adventure World Map notes
 
+- While messing with world map, remove the debug mode disabling code from the source of ``MenuWorldMap`` - this will let you set debug spawns and story flags!
 - To disable path set direction to -1, Otherwise set id of destination in direction fields
 - Roads wont draw if unlock requirement for path is 0.
 - However, every other marker should have the requirement set to 0. Game WILL draw the road twice (both ways) otherwise, so plan carefuly.
