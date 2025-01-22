@@ -15,6 +15,7 @@
   Maybe reuse these fields for mod data? Like level UID??
 - Use brain when naming nodes - preferably follow the naming style of other maps: <Type of marker> <Number in the marker array>. This will make finding them much much easier.
 - Destination map ID's are stored in level data, save files, and other locations - modded world maps will need to either have some way to reserve their ID (another fp2lib feature??), or build custom scene for their map - in which case a hook in level exit logic will be needed to redirect the player to custom world map + code to handle cross-map exits.
+- Loading custom levels from here will require tackling ``MenuWorldMapConfirm`` - this is what *actually* sends you off to a stage, the world map itself (``MenuWorldMap``) only provides destination id number. That number is then used with ``string[] hubSceneToLoad`` to find the scene name. Reserve ids for stages too maybe??? That would also ensure order in the save file. Missing levels can be replaced with ``ErrorScene`` to trigger a failsave.
 
 
 (1): Types and examples:
