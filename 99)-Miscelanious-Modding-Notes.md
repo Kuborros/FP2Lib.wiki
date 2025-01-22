@@ -14,7 +14,7 @@
 - Stage markers need to contain name, and 2 unused values - Type (1) and par time (not to be confused with actual par time the game uses).
   Maybe reuse these fields for mod data? Like level UID??
 - Use brain when naming nodes - preferably follow the naming style of other maps: <Type of marker> <Number in the marker array>. This will make finding them much much easier.
-- Map ID's are stored in level data, save files, and other locations - modded world maps will need to either have some way to reserve their ID (another fp2lib feature??), or build custom scene for their map - in which case a hook in level exit logic will be needed to redirect the player to custom world map + code to handle cross-map exits.
+- Destination map ID's are stored in level data, save files, and other locations - modded world maps will need to either have some way to reserve their ID (another fp2lib feature??), or build custom scene for their map - in which case a hook in level exit logic will be needed to redirect the player to custom world map + code to handle cross-map exits.
 
 
 (1): Types and examples:
