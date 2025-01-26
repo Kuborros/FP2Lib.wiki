@@ -48,7 +48,7 @@
 
   - Stage Camera (``FPCamera``). This object also handles all the background cameras for parallax layers, set in it's parameters.
     Make sure all the graphics meant for parallax layers are set a proper layer!
-  - Stage HUD (``FPHudMaster``). A prefab best copied from another stage (You can build it yourself tho, if you desire a custom HUD, based on requirements in ``FPHudMaster``), it contains all the elements of the 
+  - Stage HUD (``FPHudMaster``). A prefab best copied from another stage (You can build it yourself tho, if you desire a custom HUD, based on requirements in ``FPHudMaster``), it contains all the elements of the hud.
   - Pause Menu (``FPPauseMenu``). Same as above. Weapon's core uses modified version of this prefab to be spookier.
   - Pixel Art Target. The render texture the final visuals are output to. Required to see anything.
   - Player Spawn Point (``PlayerSpawnPoint``). This is where the player will be spawned at, so it's quite important. This object also spawns the fuel powerup.
