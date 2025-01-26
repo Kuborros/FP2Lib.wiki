@@ -66,4 +66,4 @@ These will leave you with 'minimum viable' stage, which should - if all options 
   - Cutscene Pause Menu (``MenuCutscenePause``). If you have any cutscenes in the stage, you will need it. Same case as normal pause menu otherwise.
   - Star Card (``ItemStarCard``). Means of finishing the level normally - while stages can be completed with other means, this is the most classic one. The ending logic is fired on touch, and landing afterwards is optional (you can have the character fall ofscreen, it will also just work.
   - Results Menu (``FPResultsMenu``). Prefab containing all the results screen assets. Needed for stages which end 'normally' with a score screen. Decompiled game should already have it as a prefab so you don't need to make your own copy.
-  - Pushers on stage edges to keep the player in, and kill zones around it in case they escape the level bounds.
+  - Pushers (``FPPusher``) on stage edges to keep the player in, and kill zones (``FPExitZone``) around it in case they escape the level bounds.
