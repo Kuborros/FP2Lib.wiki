@@ -33,3 +33,36 @@
 
 "COMBAT" Stages: Palace Courtyard, Snowfields, Auditorium, Nalao Lake, Diamond Point, Refinery Room, Bakunawa 3/4 (Inversion Dynamo/Lunar Cannon), Merga Boss, Weapon's Core
 
+
+#### Stage Notes
+
+- To function, the stage needs at the **very least**:
+  - Copy of all the 'basic' objects, best copied from another stage. 
+
+    ![image](https://github.com/user-attachments/assets/738852b3-38a2-415b-acb7-af1d728d0ca9)
+    
+    They are used to initialise the object pool for most of them, as well as running initial code in their ``Start()`` methods.
+
+    While the stage will *start* without them, much of the game's code expects them to be always there and will crash with a null pointer otherwise.
+    This pool can differ between stages, as some of them add extra objects (like BFF2000 missiles for example) - in my testing it's best to borrow a list from some simpler stage, and expand it as needed.
+
+  - Stage Camera (``FPCamera``). This object also handles all the background cameras for parallax layers, set in it's parameters.
+    Make sure all the graphics meant for parallax layers are set a proper layer!
+  - Stage HUD (``FPHudMaster``). A prefab best copied from another stage (You can build it yourself tho, if you desire a custom HUD, based on requirements in ``FPHudMaster``), it contains all the elements of the 
+  - Pause Menu (``FPPauseMenu``). Same as above. Weapon's core uses modified version of this prefab to be spookier.
+  - Pixel Art Target. The render texture the final visuals are output to. Required to see anything.
+  - Player Spawn Point (``PlayerSpawnPoint``). This is where the player will be spawned at, so it's quite important. This object also spawns the fuel powerup.
+  - "Save Manager" (``FPSaveManager``). Despite the name, this object also usually contains ``InputManager`` handling input config, ``FPResources`` handling initialization of all the basic materials used in-game, and Rewired's ``UserDataStore_JSON``. Please note that Rewired section will be buggy if you have no Rewired license.
+  - Stage Setup (``FPStage``). Main stage logic. Sets up stage name, id, weather, etc. It also contains ``FPAudio`` script handling the audio+music for the stage, as well as a ``Audio Source`` for said audio.
+
+These will leave you with 'minimum viable' stage, which should - if all options are set properly - launch:
+
+![image](https://github.com/user-attachments/assets/ee08c5ae-fae0-45a5-9561-3ee60cd2b1af)
+
+(Ground platform added to avoid falling into the void. It's just a simple ``BoxCollider2D`` with a sprite on top)
+
+- Things you will also very likely want:
+  - Screen Transition prefab using ``FPScreenTransition``, copied from another stage. Identical between all levels in the base game, you can make it a custom one if you wish to have a fancier transition.
+  - Cutscene Pause Menu (``MenuCutscenePause``). If you have any cutscenes in the stage, you will need it. Same case as normal pause menu otherwise.
+  - Star Card (``ItemStarCard``). Means of finishing the level normally - while stages can be completed with other means, this is the most classic one.
+  - Results Menu (``FPResultsMenu``). Prefab containing all the results screen assets. Needed for stages which end 'normally' with a score screen. Decompiled game should already have it as a prefab so you don't need to make your own copy.
