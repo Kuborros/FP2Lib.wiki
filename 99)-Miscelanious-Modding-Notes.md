@@ -47,7 +47,7 @@
     This pool can differ between stages, as some of them add extra objects (like BFF2000 missiles for example) - in my testing it's best to borrow a list from some simpler stage, and expand it as needed.
 
   - Stage Camera (``FPCamera``). This object also handles all the background cameras for parallax layers, set in it's parameters.
-    Make sure all the graphics meant for parallax layers are set a proper layer!
+    Make sure all the graphics meant for parallax layers are set a proper layer! Effective boundaries of the stage are set here too.
   - Stage HUD (``FPHudMaster``). A prefab best copied from another stage (You can build it yourself tho, if you desire a custom HUD, based on requirements in ``FPHudMaster``), it contains all the elements of the hud.
   - Pause Menu (``FPPauseMenu``). Same as above. Weapon's core uses modified version of this prefab to be spookier.
   - Pixel Art Target. The render texture the final visuals are output to. Required to see anything.
