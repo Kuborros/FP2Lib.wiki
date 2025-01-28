@@ -1,1 +1,75 @@
 ### Wip content, only in stages-maps branch!
+
+## Usage
+
+A custom stage can be registered by calling following methods on ``FP2Lib.Stage.RegisterStage()``:
+```c#
+/// Returns true on successful run.
+bool RegisterStage(CustomStage stage)
+```
+This method expects already prepared ``CustomStage`` object, unlike the simpler Registerx functions of the library.
+
+The ``CustomStage`` object requires following fields to be filled:
+
+```c#
+    /// Unique Identifier string for the stage.
+    public string uid;
+
+    /// Name of the stage.
+    public string name;
+
+    /// Description of the stage. Not shown in vanila game UI (it used to be during the beta!), but Zao's VR Arcade Mod (WIP) and other map loaders can show it.
+    public string description;
+
+    /// Name of the author. Same as description in terms of being shown.
+    public string author;
+
+    /// Version of the stage. Optional.
+    public string version = "1.0.0";
+
+    /// Par time for the stage.
+    /// Stored in format used by FPStage.TimeToString();
+    public int parTime;
+
+    /// Name of the scene which contains the level.
+    /// Must be a valid FP2 stage! Only minimal validation will be made!
+    public string sceneName;
+
+    /// Is the stage a HUB stage? These follow different rules with ID assignments.
+    /// Hubs also do not track score, time, and such.
+    public bool isHUB;
+
+    /// Stage ID used in save files and world map warps
+    public int id = 0;
+
+    /// Id of the vinyl collectable on the stage.
+    /// FPMusicTrack.NONE for none.
+    /// Ignored when vinylUID is set.
+    public FPMusicTrack vinylID;
+
+    /// Item collectable on the stage.
+    /// <c>FPPowerup.NONE</c> for no item.
+    /// Ignored when itemUID is set.
+    public FPPowerup itemID;
+
+    /// Set to UID of a custom track to automatically assign right vinylID at runtime.
+    public string vinylUID;
+
+    /// Set to UID of a custom item to automatically assign right itemID at runtime. (WIP)
+    public string itemUID;
+
+    /// Menu/Map preview sprite.
+    public Sprite preview;
+
+    /// Prefab used for the quickshop menu in the world maps.
+    /// Null means no shop.
+    /// Used only for Hubs.
+    public GameObject quickShop;
+
+    /// NPC to take the shop from.
+    /// This will also copy the shop over from the one in NPC's prefab.
+    /// Used very scarcely (a single time) in the base game, as usually the shop menu just has the NPC sprite embedded in it instead.
+    /// If you do that, then just leave this at Null.
+    /// Used only for Hubs.
+    public FPHubNPC shopkeeper;
+```
