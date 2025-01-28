@@ -19,8 +19,11 @@ Value of ``false`` might imply a map with this uid was already initialised.
 The GameObject has to be an object containing entirety of the world map - background, location markers, any extra effects, etc.
 It *should not* contain pre-made roads (so don't save the prefab when the game is running in the editor!), as these are built by the game at runtime. _Unless of course you wish to make your own roads, and disabled the default ones :3_
 
+
+
 Easiest way to build it would be to open the ``AdventureMenu`` map in Unity Editor, and make a copy of existing world map - this way you can build and test the map in the editor.
 You can find more loose tips on making a map at: https://github.com/Kuborros/FP2Lib/wiki/99)-Miscelanious-Modding-Notes
+If you have different water colour than daytime stages, you will wish to add extra colored backing to the prefab to cover the default blue one.
 
 Special logic for setting IDs:
 
