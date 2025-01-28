@@ -27,11 +27,13 @@ Special logic for setting IDs:
 - Automatic map linking:
   Since you cannot predict what ID will be given to a specific map, fp2lib comes with automatic means to update the destination ID of any cross-map Exit.
   The linking is achieved by adding an extra field within the map icon - usually there should be only one field by default, containing the name of the exit. Simply add another field like in the example, containing the UID of destination map. The library will update the destination on the node the icon belongs to automatically.
+
 ![image](https://github.com/user-attachments/assets/2f7d2a86-b43e-427b-944b-2300fc633a85)
 
 - Automatic stage/hub linking:
   Just like above, stage id's are only known after first launch of the game with the mod. Therefore you can use similar trick to automatically set destination stage. For HUBs the steps are identical to the map - add second field, put UID in.
 Stages contain extra data in the text element, which while unused has to stay otherwise the game *will* complain. Therefore for stages the 4th field has to be added with UID, like below.
+
 ![image](https://github.com/user-attachments/assets/8d35fae0-ccee-4ef3-b9d5-e1319d23c6be)
 
 
