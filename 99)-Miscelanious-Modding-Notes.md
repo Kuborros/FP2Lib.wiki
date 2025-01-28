@@ -17,6 +17,7 @@
 - Use brain when naming nodes - preferably follow the naming style of other maps: <Type of marker> <Number in the marker array>. This will make finding them much much easier.
 - Stage IDs in the markers need to be unique! Otherwise visual issues will arise!
 - You very much want to use stage id's higher than default ones. While you could patch the code to load your stages with same id's as defaults, you will also have to then patch out all story logic.
+- If you use water distortion, you will likely want to add a backing texture to make sure the distortion doesnt make something shine trough (like default blue background, or _the void_ if you disable it.
 
 
 (1): Types and examples:
