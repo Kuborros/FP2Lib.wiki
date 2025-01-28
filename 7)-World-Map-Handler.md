@@ -6,7 +6,7 @@ Classes within Map package allow you to add new World Maps, without lots of code
 
 A world map can be registered using following method in ``FP2Lib.Map.MapHandler``
 ```c#
-bool RegisterWorldMap(string uid, string name, GameObject prefab)
+RegisterWorldMap(string uid, string name, GameObject prefab)
 ```
 Return value indicates if adding the map was successful.
 Returns ``true`` on success.
