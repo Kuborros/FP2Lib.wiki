@@ -29,12 +29,6 @@
 
 "COMBAT" Stages: Palace Courtyard, Snowfields, Auditorium, Nalao Lake, Diamond Point, Refinery Room, Bakunawa 3/4 (Inversion Dynamo/Lunar Cannon), Merga Boss, Weapon's Core
 
-**FP2Lib Specific world map notes**:
-
-- Automatic map linking:
-  Since you cannot predict what ID will be given to a specific map, fp2lib comes with automatic means to update the destination ID of any cross-map Exit.
-  The linking is achieved by adding an extra field within the map icon - usually there should be only one field by default, containing the name of the exit. Simply add another field like in the example, containing the UID of destination map. The 
-
 #### Stage Notes
 
 - To function, the stage needs at the **very least**:
