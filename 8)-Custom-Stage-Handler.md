@@ -73,3 +73,10 @@ The ``CustomStage`` object requires following fields to be filled:
     /// Used only for Hubs.
     public FPHubNPC shopkeeper;
 ```
+
+#### Classic Mode:
+
+For Classic world map you will need to create your own ``MenuClassicTile`` to add your level to the map. 
+Since the map is shared, you will need to find a suitable location for your prefab. You can fill in remaining values in the editor, and get the stage id at runtime. Simply adding it to the ``MenuClassicTile[] stages`` of ``MenuClassic`` will be enough. Confirmation menu is patched to respect the extra ids.
+
+Alternatively you can (when that's done) not add the stage yourself and instead depend on a 'Custom Stages List' mod or similar, which will display it's own menu of custom stages.
