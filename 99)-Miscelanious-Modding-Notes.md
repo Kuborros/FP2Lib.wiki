@@ -63,3 +63,15 @@ These will leave you with 'minimum viable' stage, which should - if all options 
   - Star Card (``ItemStarCard``). Means of finishing the level normally - while stages can be completed with other means, this is the most classic one. The ending logic is fired on touch, and landing afterwards is optional (you can have the character fall ofscreen, it will also just work.
   - Results Menu (``FPResultsMenu``). Prefab containing all the results screen assets. Needed for stages which end 'normally' with a score screen. Decompiled game should already have it as a prefab so you don't need to make your own copy.
   - Pushers (``FPPusher``) on stage edges to keep the player in, and kill zones (``FPExitZone``) around it in case they escape the level bounds.
+
+
+#### Ferr2D
+
+- All in-game stages use Ferr2D as the building blocks for it's geometry and collision. While replacements can be made with just simple ``ColliderBox2D`` or similar, it would be much harder to replicate some of the geometry by hand.
+- Decompiled game comes with only the runtime part of Ferr2D, without any editor code. It is also slightly messed up by the decomp process.
+- You can still buy Ferr2D for Unity 5.6 on itch.io (<https://ferrlib.itch.io/ferr2d>). This will provide you with a proper copy of it, as well as it's shaders!
+- Before you even consider putting in full version of Ferr2D into the decompiled project **make a backup**. Please. 
+
+- During import, select *only* the editor packages, and non-script assets. Exclude the examples.
+  Preferably unpack the unitypackage somewhere, using <https://github.com/Cobertos/unitypackage_extractor/>
+  You will then need to untangle the horrible things that happened during the decompilation. Follow the trail of errors to see what files are in need of replacing. Essentially entire set of ``Ferr2D_*`` files in Assembly-Csharp needs to be overwritten. This, in turn, will create another problem - decompiler cannot distinguish inline classes from normal ones, so your decompile will have separate files for these classes + enums. You will need to remove the copies from the newly installed classes (removing the extra files instead will cause Unity to loose track of the scripts, breaking some objects). You might also need to copy ``SOUtil.cs`` and ``LayerUtil.cs`` as the ones in decompile are empty, due to parts of the code using ``#If UnityEditor`` precompiler option.
