@@ -69,7 +69,14 @@ These will leave you with 'minimum viable' stage, which should - if all options 
 
 - All in-game stages use Ferr2D as the building blocks for it's geometry and collision. While replacements can be made with just simple ``ColliderBox2D`` or similar, it would be much harder to replicate some of the geometry by hand.
 - Decompiled game comes with only the runtime part of Ferr2D, without any editor code. It is also slightly messed up by the decomp process.
-- You can still buy Ferr2D for Unity 5.6 on itch.io (<https://ferrlib.itch.io/ferr2d>). This will provide you with a proper copy of it, as well as it's shaders!
+- You can still buy Ferr2D for Unity 5.6 on itch.io (<https://ferrlib.itch.io/ferr2d>). This will provide you with a proper copy of it, as well as it's shaders! However, the version available there is bit too new - and Unity has removed it from the store, so the only way to get an older build would be to contact the author. 
 - Before you even consider putting in full version of Ferr2D into the decompiled project **make a backup**. Please. 
 - Because the decompilation process is lossy,  the directory structure does not match. Even the files don't as inline classes and enums get decompiled into their own files. Much of Ferr2D also uses ``#if UNITY_EDITOR`` precompiler option to exclude code from final builds so you can't depend on decompiled code to have any editor parts. 
-- This effectively means that you would have to gut entirety of Ferr2D and then install it properly - **however** simply doing that will cause all the objects in the scene to get disconnected from the script, rendering them completely broken. Instead, the way would be to replace every case of already existing file in-place and then add the extras. This however would be a long and arduous process :(
+- This effectively means that you would have to gut entirety of Ferr2D and then install it properly - **however** simply doing that will cause all the objects in the scene to get disconnected from the script, rendering them completely broken. Instead, the way would be to replace every case of already existing file in-place and then add the extras. This however will be be a long and arduous process. Here's my general steps taken:
+  - Export the unitypackage to another folder, using for example <https://github.com/Cobertos/unitypackage_extractor>
+  - Import the package, deselecting everything but editor scripts and shaders/gizmos.
+  - This will throw errors about missing parts of some existing scripts. It should be mostly classes which can be replaced from ``Ferr/2DTerrain/scripts``. You will also need to copy ``LayerUtil.cs`` and ``SOUtil.cs``.
+  - Once that's done the game should now compile right. After reloading the scene you should be able to properly interact with Ferr2D objects.
+  - When creating a new one under Ferr2D v2.x you need to select "Legacy Terrain". 'Pixels Per Unit' needs to be set to 1.
+
+  - Have you ever wondered why is there always a premade part of the level off-screen? Because Ferr2D is *not* made for graphics like these surprisingly enough. The sprites are *so much bigger* than what it expects, requiring setting much higher offsets. The default size is also way too small to use easily. I would wager a guess GalaxyTrail had a customized version of Ferr2D on their end.
