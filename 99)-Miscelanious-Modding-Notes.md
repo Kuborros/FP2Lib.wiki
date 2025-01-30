@@ -80,3 +80,6 @@ These will leave you with 'minimum viable' stage, which should - if all options 
   - When creating a new one under Ferr2D v2.x you need to select "Legacy Terrain". 'Pixels Per Unit' needs to be set to 1.
 
   - Have you ever wondered why is there always a premade part of the level off-screen? Because Ferr2D is *not* made for graphics like these surprisingly enough. The sprites are *so much bigger* than what it expects, requiring setting much higher offsets. The default size is also way too small to use easily. I would wager a guess GalaxyTrail had a customized version of Ferr2D on their end.
+ 
+  - Walls you make should be exactly vertical - even a few degrees off will make it behave as ground or celling and _it will_ cause issues.
+    Especially ground, as the characters *will magnetize to it* and try climbing it.
