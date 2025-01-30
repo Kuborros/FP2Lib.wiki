@@ -77,9 +77,7 @@ These will leave you with 'minimum viable' stage, which should - if all options 
   - Import the package, deselecting everything but editor scripts and shaders/gizmos.
   - This will throw errors about missing parts of some existing scripts. It should be mostly classes which can be replaced from ``Ferr/2DTerrain/scripts``. You will also need to copy ``LayerUtil.cs`` and ``SOUtil.cs``.
   - Once that's done the game should now compile right. After reloading the scene you should be able to properly interact with Ferr2D objects.
-  - When creating a new one under Ferr2D v2.x you need to select "Legacy Terrain". 'Pixels Per Unit' needs to be set to 1.
-
-  - Have you ever wondered why is there always a premade part of the level off-screen? Because Ferr2D is *not* made for graphics like these surprisingly enough. The sprites are *so much bigger* than what it expects, requiring setting much higher offsets. The default size is also way too small to use easily. I would wager a guess GalaxyTrail had a customized version of Ferr2D on their end.
- 
+  - When creating a new terrain in "Legacy mode" 'Pixels Per Unit' needs to be set to 1.
+  - The game uses Legacy Mode Ferr2D objects for everything - seemingly since Ferr2D 2.x has released midway trough the development, but you *can* use the newer ones - the game will handle them just fine, and you can avoid all the pain related to the legacy system.
   - Walls you make should be exactly vertical - even a few degrees off will make it behave as ground or celling and _it will_ cause issues.
     Especially ground, as the characters *will magnetize to it* and try climbing it.
