@@ -1,4 +1,10 @@
-### Wip content, only in stages-maps branch!
+Classes within Stage package allow you to add new Stages, without lots of code.
+
+Adding the stage here will generate it a numerical id used by numerous parts of the game, as well as allow for easy linking in custom world maps - as shown in the world map documentation. *This linking also functions in non-modded world maps.* Linked stages will display their Vinyl and Item collectible status properly as well.
+
+Registered stages will also show properly in the Results tab of the pause menu, set up a valid par time, and reserve a slot in the save file for the best stage time. 
+
+List of registered stages is available for reading by another mods allowing for easy creation of level select, or cross-mod interactions.
 
 ## Usage
 
@@ -26,6 +32,10 @@ The ``CustomStage`` object requires following fields to be filled:
 
     /// Version of the stage. Optional.
     public string version = "1.0.0";
+
+    /// Should this stage be shown in other mods that list custom stages. 
+    /// It's not *enforced*, and is therefore just a suggestion to other mod if you wish to show this stage or not.
+    public bool showInCustomStageLoaders = true;
 
     /// Par time for the stage.
     /// Stored in format used by FPStage.TimeToString();
@@ -79,4 +89,4 @@ The ``CustomStage`` object requires following fields to be filled:
 For Classic world map you will need to create your own ``MenuClassicTile`` to add your level to the map. 
 Since the map is shared, you will need to find a suitable location for your prefab. You can fill in remaining values in the editor, and get the stage id at runtime. Simply adding it to the ``MenuClassicTile[] stages`` of ``MenuClassic`` will be enough. Confirmation menu is patched to respect the extra ids.
 
-Alternatively you can (when that's done) not add the stage yourself and instead depend on a 'Custom Stages List' mod or similar, which will display it's own menu of custom stages.
+Alternatively you can (when that's done) not add the stage yourself and instead depend on a 'Custom Stages List' mod or similar, which will display it's own menu of custom stages. In that case, remember to set ``showInCustomStageLoaders`` to true!
