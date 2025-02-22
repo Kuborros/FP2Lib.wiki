@@ -1,5 +1,3 @@
-### WIP code, only present in stages-maps branch for now!
-
 Classes within Map package allow you to add new World Maps, without lots of code. They also ensure your map will be given a valid ID within the game, as well as handle logic regarding linking maps to eachother, and to custom levels.
 
 ## Usage
