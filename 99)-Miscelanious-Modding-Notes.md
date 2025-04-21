@@ -65,6 +65,10 @@ These will leave you with 'minimum viable' stage, which should - if all options 
   - Pushers (``FPPusher``) on stage edges to keep the player in, and kill zones (``FPExitZone``) around it in case they escape the level bounds.
 
 
+If you are making a Menu-Only scene, you can skip most objects. 
+The game still very much needs the following for a scene with just a menu: _Pixel Art Target, Camera, Save Manager, Stage Setup_. However unless you plan on making a really spartan menu, you will also likely at least want to keep Screen Transition too.
+
+
 #### Ferr2D
 
 - All in-game stages use Ferr2D as the building blocks for it's geometry and collision. While replacements can be made with just simple ``ColliderBox2D`` or similar, it would be much harder to replicate some of the geometry by hand.
