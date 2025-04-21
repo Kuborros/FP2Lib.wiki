@@ -38,11 +38,4 @@ Stages contain extra data in the text element, which while unused has to stay ot
 ![image](https://github.com/user-attachments/assets/8d35fae0-ccee-4ef3-b9d5-e1319d23c6be)
 
 
-
-There will be a guide proper made once the code is fully feature complete.
-
-To ensure your mod doesnt load without the library (and therefore explode horribly) you can add a BepInEx dependency:
-
-```c#
-[BepInDependency("000.kuborro.libraries.fp2.fp2lib")]
-```
+The library will make it's best effort to rescue the player in case they make the unwise decision to remove your mod while their character saves are on one of your maps.
