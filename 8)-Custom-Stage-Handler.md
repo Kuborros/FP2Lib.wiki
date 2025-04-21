@@ -5,6 +5,7 @@ Adding the stage here will generate it a numerical id used by numerous parts of 
 Registered stages will also show properly in the Results tab of the pause menu, set up a valid par time, and reserve a slot in the save file for the best stage time. 
 
 List of registered stages is available for reading by another mods allowing for easy creation of level select, or cross-mod interactions.
+Example of such mod is [Custom Stage Select](https://github.com/Kuborros/CustomStageSelect) which will show all the custom stages in it's menu (if they elect to be shown in such).
 
 ## Usage
 
@@ -92,7 +93,7 @@ The ``CustomStage`` object requires following fields to be filled:
 
 #### Classic Mode:
 
-For Classic world map you will need to create your own ``MenuClassicTile`` to add your level to the map. 
+For Classic world map can create your own ``MenuClassicTile`` to add your level directly to the map. 
 Since the map is shared, you will need to find a suitable location for your prefab. You can fill in remaining values in the editor, and get the stage id at runtime. Simply adding it to the ``MenuClassicTile[] stages`` of ``MenuClassic`` will be enough. Confirmation menu is patched to respect the extra ids.
 
-Alternatively you can (when that's done) not add the stage yourself and instead depend on a 'Custom Stages List' mod or similar, which will display it's own menu of custom stages. In that case, remember to set ``showInCustomStageLoaders`` to true!
+Alternatively you can not add the stage yourself and instead depend on a 'Custom Stages List' mod (like [Custom Stage Select](https://github.com/Kuborros/CustomStageSelect)) or similar, which will display it's own menu of custom stages. In that case, remember to set ``showInCustomStageLoaders`` to true!
