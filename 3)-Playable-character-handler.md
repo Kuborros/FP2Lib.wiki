@@ -37,22 +37,26 @@ string Name = "";
 /// Tutorial scene name. Can be any of the built-in ones, but all non-Lilac ones require character-specific attacks to proceed.
 /// Can be a name of a custom scene loaded by the mod. As long as it has all the flags marking it as tutorial, all will behave as intended.
 /// Defaults to tested working Lilac tutorial. Keep it so if you don't have your own.
-public string TutorialScene = "Tutorial1";
+string TutorialScene = "Tutorial1";
 
 /// Description field for "SOMETHING Type". (RANGED Type, EXPLORER Type, etc.)
-public string characterType;
+string characterType;
 
 /// First button skill
-public string skill1;
+string skill1;
 
 /// Second button skill
-public string skill2;
+string skill2;
 
 /// Third button skill
-public string skill3;
+string skill3;
 
 /// Fourth button skill
-public string skill4;
+string skill4;
+
+/// Description shown in the item menus for the "Powerup Start" item.
+/// Defaults to generic description if not set.
+string powerupStartDescription = "You begin the stage with your character's unique powerup.";
 
 /// Airship to use on world map
 /// 0 - Zao's Aiship, 1 - Cargo Airship,
@@ -95,6 +99,11 @@ FPCharacterID eventActivatorCharacter;
 /// Gender of your character, for purpose of dialogue and other mod logic. 
 /// Defaults to Non-Binary, which implies avoiding gendered pronouns.
 CharacterGender Gender;
+
+/// Element your character represents. 
+/// Affects what damage type Element Burst generates.
+/// Defaults to "Fire" as this is the base game behaviour.
+CharacterElement element = CharacterElement.FIRE;
 
 /// Character profile picture shown in File Select, Menu, and Pause screen
 Sprite profilePic;
@@ -141,6 +150,30 @@ AudioClip resultsTrack;
 /// Music track to play during the credits.
 AudioClip endingTrack;
 
+/// Default acceleration value for your character. Should be the same as set in the prefab.
+/// All base characters but Neera use 0.110625 here. Can be usually left at default.
+float StatDefaultAcceleration = 0.110625f;
+
+/// Default air acceleration for your character. Should be the same as set in the prefab.
+/// All base-game characters use 0.22125 here. Can be usually left at default.
+float StatDefaultAirAcceleration = 0.22125f;
+
+/// Default deceleration of your character. Should be the same as set in the prefab.
+/// The most common value is 0.110625. Can be usually left at default.
+float StatDefaultDeceleration = 0.110625f;
+
+/// Default initial jump speed. Should be the same as set in the prefab.
+/// All base-game characters use 4.5 here. Can be usually left at default.
+float StatDefaultJumpRelease = 4.5f;
+
+/// Set the default jump strength of your character here.
+/// All base-game characters use 10.5 here. Can be usually left at default.
+float StatDefaultJumpStrength = 10.5f;
+
+/// Set the top speed value for your character. Should be the same as set in the prefab.
+/// All base-game characters use 7.5 here. Can be usually left at default.
+float StatDefaultTopSpeed = 7.5f;
+
 //Following objects will be explained in more detail below:
 
 /// MenuPhotoPose object with all your photo pose sprites set-up.
@@ -149,6 +182,9 @@ MenuPhotoPose menuPhotoPose;
 GameObject characterSelectPrefab;
 /// Game object containing your playable FPPlayer character prefab.
 GameObject prefab;
+/// The MenuInstruction prefab, consisting of complete MenuInstructions menu.
+/// Null here disables replacing of the menu, and lets you handle the implementation yourself (or not at all).
+GameObject MenuInstructionPrefab = null;
 /// Asset Bundle containing all the character data
 AssetBundle dataBundle;
 ```
@@ -184,6 +220,13 @@ It needs following components:
 * Sprite Renderer - set your editor preview sprite there! Material should be Sprites/Default.
 * Animator - set your animator here.
 * FPPlayer (Script) - All the character variables, outside of this guide's scope. The character ID field will be overwritten at runtime, you might wish to set it to something like 5 however.
+
+``MenuInstructionPrefab`` is the GameObject used to display the "Guide" menu in pause screens.
+* The default menu used by the game exists in a prefab called MenuInstruction, and can be edited to suit your needs. Best start is to gut out all the character child objects for each page, except one that feels closest to what you want (of example, just ``PageX_Lilac``) and edit them from there.
+* Unlike base game, you need not to worry about activating specific sprites - since each custom character gets their own object, its fine to simply have them all active out of the box.
+* The game can automatically set right button icons if they are linked properly in the MenuInstruction object. It contains arrays for each button the game uses ('Button Left', 'Button Right', etc.). Every time you wish a button to be displayed in your guide, you create a sprite renderer with default icon and link it there. At runtime, the icon will be replaced with the proper button object for selected keybind.
+* The number of pages is not set, and you can increase/decrease it at will. Even the generic info pages can be removed, if you wish so.
+
 
 #### Technicalities:
 
