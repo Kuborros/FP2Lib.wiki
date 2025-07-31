@@ -85,3 +85,16 @@ The game still very much needs the following for a scene with just a menu: _Pixe
   - The game uses Legacy Mode Ferr2D objects for everything - seemingly since Ferr2D 2.x has released midway trough the development - but you *can* use the newer ones, the game will handle them just fine and you can avoid all the pain related to the legacy system.
   - Walls you make should be exactly vertical - even a few degrees off will make it behave as ground or celling and _it will_ cause issues.
     Especially ground, as the characters *will magnetize to it* and try climbing it.
+
+#### MenuInstruction
+
+Menu handling the guide shown in the pause menu and during stages.
+The default menu used by the game exists in a prefab called MenuInstruction, and can be edited to suit our needs.
+
+Usually, the code activates sprites specific for given character based on character ID - however the default fallback mechanism is to simply activate nothing, which is perfect. 
+
+As i cannot predict what every mod maker wants to put in their guide, the current idea is to simply let them put in any compatible MenuInstruction gameobject in there. Unlike base game, they need not to worry about activating specific sprites - since each custom character gets their own object, its fine to simply have them all active out of the box.
+
+Important notes:
+- The game can automatically set right button icons if they are linked properly in the MenuInstruction object. It contains arrays for each button the game uses ('Button Left', 'Button Right', etc.). Every time you wish a button to be displayed in your guide, you create a sprite renderer with default icon and link it there. At runtime, the icon will be replaced with the proper button object for selected keybind.
+- The number of pages is not set, and you can increase/decrease it at will. Even the generic info pages can be removed, if you wish so.
