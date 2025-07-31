@@ -106,6 +106,7 @@ CharacterGender Gender;
 CharacterElement element = CharacterElement.FIRE;
 
 /// Character profile picture shown in File Select, Menu, and Pause screen
+/// In-Game sprites use very wonky coordinates for their pivot, so test it in editor first!
 Sprite profilePic;
 
 /// Big Sprite, same as used on character select wheel. While wheel calls the sprite from provided prefab, this gives easier access to the sprite itself, in case one plans to emulate the beta era cutscenes.
@@ -130,6 +131,7 @@ Sprite zaoBaseballSprite;
 Sprite itemFuel;
 
 /// Sprite shown next to character name in World Map's pause screen.
+/// Base characters show 1st frame of their idle there, but you can put any smug pose you want in there.
 Sprite worldMapPauseSprite;
 
 /// 3 Frames for live icon animation. Frame 0 is shown for most of the time, frames 1 and 2 are used for the blinking animation.
