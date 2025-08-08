@@ -68,6 +68,7 @@ These will leave you with 'minimum viable' stage, which should - if all options 
 If you are making a Menu-Only scene, you can skip most objects. 
 The game still very much needs the following for a scene with just a menu: _Pixel Art Target, Camera, Save Manager, Stage Setup_. However unless you plan on making a really spartan menu, you will also likely at least want to keep Screen Transition too.
 
+If making a HUB, make sure you add all the required dialogue prefabs, and the NPC Controller object!
 
 #### Ferr2D
 
