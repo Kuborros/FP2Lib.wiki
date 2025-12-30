@@ -99,3 +99,10 @@ As i cannot predict what every mod maker wants to put in their guide, the curren
 Important notes:
 - The game can automatically set right button icons if they are linked properly in the MenuInstruction object. It contains arrays for each button the game uses ('Button Left', 'Button Right', etc.). Every time you wish a button to be displayed in your guide, you create a sprite renderer with default icon and link it there. At runtime, the icon will be replaced with the proper button object for selected keybind.
 - The number of pages is not set, and you can increase/decrease it at will. Even the generic info pages can be removed, if you wish so.
+
+
+### Item ID spaces.
+
+Potion seller takes slots 80 - 99 for items. Because saves might still contain data from the mod even if it's removed, we just have to assume everything up to 99 is taken to not overwrite something by accident.
+
+Best not to mess with _The Gap_ between base game and PS. Since it will be always set-up by either us or Potion Seller, and both treat it as 'taken' space, this can be technically used by mods who do not wish to use FP2Lib's item space.
