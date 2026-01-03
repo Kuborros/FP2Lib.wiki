@@ -91,7 +91,6 @@ Action ItemFuelPickup;
 /// Current instance of FPEventSequence the method was fired in is provided for convenienience as first method argument.
 Action<FPEventSequence> EventSequenceStart;
 
-/// <summary>
 /// ID of the *built-in* character (don't try modded ones, i can tell you right now _it will break_) which we should pretend to be for all of the event/cutscene/dialogue logic.
 /// Not used if useOwnCutsceneActivators is set to True.      
 FPCharacterID eventActivatorCharacter;
@@ -180,7 +179,7 @@ float StatDefaultTopSpeed = 7.5f;
 
 /// MenuPhotoPose object with all your photo pose sprites set-up.
 MenuPhotoPose menuPhotoPose;
- /// PlayerBoss version of your character, if you have one. Can be used by a mod (yours, or someone else's) for adding your character in Battlesphere or Dojos.
+/// PlayerBoss version of your character, if you have one. Can be used by a mod (yours, or someone else's) for adding your character in Battlesphere or Dojos.
 /// Optional, as it's not used automatically. You might wish to set it up in a way that works both as an ally and enemy for the player.
 /// Null means you don't have one.
 PlayerBoss playerBoss = null;
