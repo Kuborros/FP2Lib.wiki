@@ -180,6 +180,10 @@ float StatDefaultTopSpeed = 7.5f;
 
 /// MenuPhotoPose object with all your photo pose sprites set-up.
 MenuPhotoPose menuPhotoPose;
+ /// PlayerBoss version of your character, if you have one. Can be used by a mod (yours, or someone else's) for adding your character in Battlesphere or Dojos.
+/// Optional, as it's not used automatically. You might wish to set it up in a way that works both as an ally and enemy for the player.
+/// Null means you don't have one.
+PlayerBoss playerBoss = null;
 /// Game object containing your playable character's Character Select Wheel Prefab.
 GameObject characterSelectPrefab;
 /// Game object containing your playable FPPlayer character prefab.
