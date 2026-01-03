@@ -61,7 +61,7 @@ string powerupStartDescription = "You begin the stage with your character's uniq
 /// Airship to use on world map
 /// 0 - Zao's Aiship, 1 - Cargo Airship,
 /// If you add your own sprites to the array, set this to their index.
-public int airshipSprite = 0;
+int airshipSprite = 0;
 
 /// Should the mod use it's own code and objects for all the cutscene, stage dialogue, and activator logic. 
 /// Enabling this disables automatic rerouting of all these functions to character selected in eventActivatorCharacter.
