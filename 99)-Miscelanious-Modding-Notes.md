@@ -2,6 +2,10 @@
 
 ### Once the given part is properly documented, the respective section will be turned into a guide, or a proper wiki page.
 
+#### Fun modding tips
+
+- Use ``[HarmonyWrapSafe]`` when you feel like your code might encounter unexpected issues! It automatically wraps your patch code with try-catch block!
+
 #### Adventure World Map notes
 
 - While messing with world map, remove the debug mode disabling code from the source of ``MenuWorldMap`` - this will let you set debug spawns and story flags!
