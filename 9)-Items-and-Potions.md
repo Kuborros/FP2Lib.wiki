@@ -34,9 +34,89 @@ Return values indicate if the process was successful.
 Returns ``true`` on success.
 Value of ``false`` might imply an item with this uid was already initialised.
 
+### Field Explanation
 
+```c#
+        /// Unique identifier of the item
+        public string uid;
+
+        /// Name of the item
+        public string name;
+
+        /// Generic description of the item.
+        /// Used when others are not set, and for custom characters.
+        public string descriptionGeneric;
+
+        /// Description of the item when playing as Lilac.
+        /// Leave empty to use default description.
+        public string descriptionLilac;
+
+        /// Description of the item when playing as Carol.
+        /// Leave empty to use default description.
+        public string descriptionCarol;
+
+        /// Description of the item when playing as Milla.
+        /// Leave empty to use default description.
+        public string descriptionMilla;
+
+        /// Description of the item when playing as Neera.
+        /// Leave empty to use default description.
+        public string descriptionNeera;
+
+        /// Description of the item when playing as a custom character.
+        /// Key is the character UID, value is the description.
+        public Dictionary<string,string> descriptionCustom = [];
+
+
+        /// Sprite shown in inventory, item list, and equipment slots.
+        internal Sprite sprite;
+
+        /// How many star cards are needed to unlock the item.
+        public int starCards;
+
+        /// Price of the item in Gold Gems.
+        public int goldGemsPrice;
+
+        /// Gem Bonus granted at the end of the stage.
+        /// By default does nothing for potions, unless you let the player equip it as an item.
+        public float gemBonus = 0f;
+
+        /// Which shop should the *item* appear in
+        /// Defaults to "None".
+        public IAddToShop itemShopLocation
+
+
+        /// Set for items which exist as equivalent to a registered potion.
+        /// This enables the following fields and makes it not count as an item for item shops.
+        public bool isPotion = false;
+
+        /// The effect amount per one potion slot taken. Can be full number, can be float, whatever fits the text below.
+        /// This value is thrown into equation of "Potion slots filled x Effect Percentage". 
+        /// Defaults to 0.
+        public float effectPercentage = 0f;
+
+        /// The text following the calculated effect percentage
+        /// Doesn't really need to be a percentage. Can be anything. 5 more gems per gem. 0.25% each frame for Foxy jumpscare.
+        /// Defaults to text below so the player knows you goofed up.
+        public string effect = " of nothing. The mod is not installed, silly!";
+
+        /// Sprite for the middle slots in the bottle preview.
+        public Sprite spriteBottleMid = null;
+
+        /// Sprite for the top (last) slot in the bottle.
+        public Sprite spriteBottleTop = null;
+
+        /// Sprite for the bottom (first) slot in the bottle.
+        public Sprite spriteBottleBottom = null;
+
+        /// Which shop should the *potion* appear in
+        /// Defaults to none. Has no effect for items.
+        public PAddToShop potionShopLocation = PAddToShop.None;
+```
 
 _Selecting any of the NPC merchants will also automatically assume you want the item to be present in classic mode shop (as they are not accessible there)._
+
+### Other Methods
 
 If you need to access the Item after it has been registered (maybe you want the already loaded Sprites, or maybe to edit it for your custom character) you can obtain a reference to the data object storing it using:
 
