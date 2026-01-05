@@ -5,6 +5,7 @@
 #### Fun modding tips
 
 - Use ``[HarmonyWrapSafe]`` when you feel like your code might encounter unexpected issues! It automatically wraps your patch code with try-catch block!
+- Consider how other mods will be affected by your patches. 
 
 #### Adventure World Map notes
 
