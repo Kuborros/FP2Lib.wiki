@@ -138,3 +138,9 @@ To ensure your mod doesnt load without the lib (and therefore explode horribly) 
 ```c#
 [BepInDependency("000.kuborro.libraries.fp2.fp2lib")]
 ```
+
+### Compatibility 
+
+Best effort was made to not break [Potion Seller](https://github.com/ThatEps/FP2PotionSeller) but that mod makes few assumptions where it's the only one modifying some structures. Some patches handling adding items will therefore wait for Potion Seller to hook in first.
+
+Because of that, item IDs start at 100 and every non-taken ID below that belongs to that mod. Since that creates gap between ID 45 and 80, if you don't want to use FP2Lib's item features these 35 IDs are free for the taking :3 
