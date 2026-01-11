@@ -66,7 +66,7 @@ The ``CustomStage`` object requires following fields to be filled:
     /// Set to UID of a custom track to automatically assign right vinylID at runtime.
     public string vinylUID;
 
-    /// Set to UID of a custom item to automatically assign right itemID at runtime. (WIP)
+    /// Set to UID of a custom item to automatically assign right itemID at runtime.
     public string itemUID;
 
     /// Menu/Map preview sprite.
@@ -90,6 +90,12 @@ The ``CustomStage`` object requires following fields to be filled:
     /// Used only for Hubs.
     public FPHubNPC shopkeeper;
 ```
+#### Item chests:
+
+If you define a custom UID for an item/vinyl, it allows you to automatically insert said item into an item chest on your stage.
+Simply place a chest, set it's contents to 'Powerup' and set the ``Powerup Type`` value to "Random". It will be replaced with the item you assigned to the stage when it loads in-game.
+
+Same in case of Vinyls, in which case you set the contents to "Music" and set the ``Powerup Type`` to "Random" as well. You also need to set _some_ MusicID there, it will be overwritten at runtime.
 
 #### Classic Mode:
 
