@@ -75,6 +75,7 @@ The ``CustomStage`` object requires following fields to be filled:
     /// Prefab used for the quickshop menu in the world maps. 
     /// Should be a GameObject containing MenuClassicShopHub component and all it's sub-components. 
     /// Despite the name it is also used in Adventure mode.
+    /// Any menu-like GameObject will get instanced, so you *can* have a custom menu here if you choose to.
     /// Null means no shop, or that you are using the NPC shop option below (shopkeeper).
     /// Used only for Hubs.
     public GameObject quickShop;
@@ -99,7 +100,7 @@ The ``CustomStage`` object requires following fields to be filled:
 There are two mutually exclusive ways to define a shop which will be present in Quick Shop option of the stage select confirmation.
 You can either:
 - Create a complete GameObject which _should_ include ``MenuClassicShopHub`` component, alongside all of it's requirements and sub-components. The game will instance this menu for you, alongside all it's options. Shops of type NPC_SHOP need a shopkeeper NPC defined in the respective slot of the ``shopkeepers`` array, as well as said NPC object needs to have it's shop settings defined.
-The complete object then goes into the ``quickShop`` var in the StageData. The easiest way to set it up is to copy existing prefabs in the game files, and alter them accordingly.
+The complete object then goes into the ``quickShop`` var in the StageData. The easiest way to set it up is to copy existing prefabs in the game files, and alter them accordingly. _Do note that there is no actual restriction on what you instance here - custom menus can and will work!_
 
 - Skip directly to adding the NPC to the ``shopKeeper`` variable. This will directly instance their shop the moment player clicks "Quick Shop" option. This setup skips the shop selection menu that usually follows pressing that button -  limiting you to just that shop, but simplifying the setup.
 Data will only be loaded if ``quickShop`` is set to null, otherwise the object defined there will take precedence.
