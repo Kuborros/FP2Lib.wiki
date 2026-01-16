@@ -72,8 +72,10 @@ The ``CustomStage`` object requires following fields to be filled:
     /// Menu/Map preview sprite.
     public Sprite preview;
 
-    /// Prefab used for the quickshop menu in the world maps.
-    /// Null means no shop.
+    /// Prefab used for the quickshop menu in the world maps. 
+    /// Should be a GameObject containing MenuClassicShopHub component and all it's sub-components. 
+    /// Despite the name it is also used in Adventure mode.
+    /// Null means no shop, or that you are using the NPC shop option below (shopkeeper).
     /// Used only for Hubs.
     public GameObject quickShop;
 
@@ -85,11 +87,25 @@ The ``CustomStage`` object requires following fields to be filled:
 
     /// NPC to take the shop from.
     /// This will also copy the shop over from the one in NPC's prefab.
-    /// Used very scarcely (a single time) in the base game, as usually the shop menu just has the NPC sprite embedded in it instead.
+    /// It directly opens the NPC's shop when clicking "Quick Shop" button on stage confirm menu, and sets up said menu for you.
+    /// Used very scarcely (a single time and even then it's skipped) in the base game, as usually the shop menu is instanced from MenuClassicShopHub object instead.
     /// If you do that, then just leave this at Null.
+    /// And of course, Null here and in quickShop means no shop.
     /// Used only for Hubs.
     public FPHubNPC shopkeeper;
 ```
+#### Shop Menu or Shop Keeper
+
+There are two mutually exclusive ways to define a shop which will be present in Quick Shop option of the stage select confirmation.
+You can either:
+- Create a complete GameObject which _should_ include ``MenuClassicShopHub`` component, alongside all of it's requirements and sub-components. The game will instance this menu for you, alongside all it's options. Shops of type NPC_SHOP need a shopkeeper NPC defined in the respective slot of the ``shopkeepers`` array, as well as said NPC object needs to have it's shop settings defined.
+The complete object then goes into the ``quickShop`` var in the StageData. The easiest way to set it up is to copy existing prefabs in the game files, and alter them accordingly.
+
+- Skip directly to adding the NPC to the ``shopKeeper`` variable. This will directly instance their shop the moment player clicks "Quick Shop" option. This setup skips the shop selection menu that usually follows pressing that button -  limiting you to just that shop, but simplifying the setup.
+Data will only be loaded if ``quickShop`` is set to null, otherwise the object defined there will take precedence.
+
+
+
 #### Item chests:
 
 If you define a custom UID for an item/vinyl, it allows you to automatically insert said item into an item chest on your stage.
