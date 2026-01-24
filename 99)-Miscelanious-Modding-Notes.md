@@ -6,7 +6,7 @@
 
 - Use ``[HarmonyWrapSafe]`` when you feel like your code might encounter unexpected issues! It automatically wraps your patch code with try-catch block!
 - Consider how other mods will be affected by your patches. 
-- ``UnityEngine.Random.Range()`` is a funny creature, first value is inclusive, but the second is exclusive. So, ``Range(0, 2)`` is a range from 0 to 1.
+- ``UnityEngine.Random.Range()`` is a funny creature when working with ``int``, first value is inclusive, but the second is exclusive. So, ``Range(0, 2)`` is a range from 0 to 1. [Documented in the second part of this Unity Doc](https://docs.unity3d.com/560/Documentation/ScriptReference/Random.Range.html). This does not apply to floats, as shown in the provided link.
 
 #### Adventure World Map notes
 
