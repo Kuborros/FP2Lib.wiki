@@ -141,9 +141,9 @@ Sprite[] worldMapIdle;
 /// World Map walking animation. Recommended sprites: 2+. Can be any number higher than 1.
 Sprite[] worldMapWalk;
 
-/// Animator for Saga block capturing the player. It has to include animation called "TrapPlayer" which plays your character being trapped.
+/// Animator for Saga block capturing the player. It has to include animation called "TrapPlayer" which plays your character being trapped, as well as the default animation set.
 RuntimeAnimatorController sagaBlock;
-/// Animator for Syntax Saga block capturing the player. It has to include animation called "TrapPlayer" which plays your character being trapped.
+/// Animator for Syntax Saga block capturing the player. It has to include animation called "TrapPlayer" which plays your character being trapped, as well as the default animation set.
 RuntimeAnimatorController sagaBlockSyntax;
 
 /// Music track to play at the end of the stage. Consider adding it as a vinyl too!
