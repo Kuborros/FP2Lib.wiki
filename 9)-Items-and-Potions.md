@@ -121,7 +121,7 @@ If you need to access the Item after it has been registered (maybe you want the 
 ```c
 ItemData GetItemDataByUid(string uid)
 ```
-Be aware that if you request a vinyl which does not exist, this method will return ``Null``.
+Be aware that if you request an item which does not exist, this method will return ``Null``.
 
 Because of internal workings of FP2, each Potion has 2 distinct ID numbers - one belonging to it's item part (used in player inventory, loading sprites) as well as it's own potion ID (used for the potion bar and some other parts of the code). Items which are *not* potions, have potion ID of ``-1``.
 
@@ -131,7 +131,7 @@ ItemData GetItemDataByRuntimeItemID(int id)
 ItemData GetItemDataByRuntimePotionID(int id)
 ```
 
-To ensure your mod doesnt load without the lib (and therefore explode horribly) you can add a bepinex dependency:
+To ensure your mod doesn't load without the lib (and therefore explode horribly) you can add a Bepinex dependency:
 
 ```c#
 [BepInDependency("000.kuborro.libraries.fp2.fp2lib")]
