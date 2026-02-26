@@ -1,7 +1,5 @@
 # Items and Potions
 
-**WIP (Feature in works for v0.5)**
-
 These two are a special case - each in-game potion is also an item, for the purposes of inventory and unlocks.
 In fact, every potion will function perfectly well when forced into the item slot due to some leftover code from before potion bar was a thing.
 
