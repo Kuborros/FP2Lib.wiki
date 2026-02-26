@@ -7,6 +7,7 @@ In fact, every potion will function perfectly well when forced into the item slo
 Because of that, both are treated as one kind of an item in FP2Lib - if you are adding a potion, you would have to define every item-related field anyway. A potion really is just an item with extra steps.
 
 Still, ``ItemHandler`` is here to make adding both of them easier.
+It remains up to you to actually implement _the effect itself_ however.
 
 ## Usage 
 
