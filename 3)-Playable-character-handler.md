@@ -133,6 +133,11 @@ Sprite itemFuel;
 /// Base characters show 1st frame of their idle there, but you can put any smug pose you want in there.
 Sprite worldMapPauseSprite;
 
+/// Sprite used for getting instakilled by Bakunawa Fusion's stab - both in stealth and boss fight.
+/// Base game uses one of the KO sprites, but it is not a requirement. Can be anything that you think will look cool.
+/// Default of null means you deal with it yourself in your own mod code.
+Sprite bfImpaleSprite = null;
+
 /// 3 Frames for live icon animation. Frame 0 is shown for most of the time, frames 1 and 2 are used for the blinking animation.
 /// Frame 0 is also used for all the locations where icon of your character is shown (Menus, Arena Race, Shops, Character Select, File Menu, etc.)
 Sprite[] livesIconAnim;
