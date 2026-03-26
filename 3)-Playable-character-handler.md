@@ -238,6 +238,10 @@ It needs following components:
 * The number of pages is not set, and you can increase/decrease it at will. Even the generic info pages can be removed, if you wish so.
 
 
+#### Notes:
+
+- "Hide" animation used by playable characters should force their hitbox (hbTouch) disabled, or be set to a mode that doesn't force it back on every frame - Bakunawa Chase depends on that to work. Base game characters have that animation set to 'no defaults' mode.
+
 #### Technicalities:
 
 This code is heavily based on my previous work in Spade Mod. As such, i might have missed some useful features or other details. Feel free to contribute!
