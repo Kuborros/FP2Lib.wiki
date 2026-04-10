@@ -4,11 +4,12 @@
 
 #### Fun modding tips
 
-- Use ``[HarmonyWrapSafe]`` when you feel like your code might encounter unexpected issues! It automatically wraps your patch code with try-catch block!
-- Consider how other mods will be affected by your patches. 
+- Use ``[HarmonyWrapSafe]`` when you feel like your code might encounter unexpected issues! It automatically wraps your patch code with try-catch block! It incurs a slight performance penalty so don't just wrap every patch in it tho.
+- Consider how other mods will be affected by your patches. Especially prefixes that replace whole methods, or most transpilers.
 - ``UnityEngine.Random.Range()`` is a funny creature when working with ``int``, first value is inclusive, but the second is exclusive. So, ``Range(0, 2)`` is a range from 0 to 1. [Documented in the second part of this Unity Doc](https://docs.unity3d.com/560/Documentation/ScriptReference/Random.Range.html). This does not apply to floats, as shown in the provided link.
-- Game has some hardcoded values scattered along it's code. While the library tries to patch out all the ones i have spotted, there might be some more. 
+- Game has some hardcoded values scattered along it's code. While the library tries to patch out all the ones i have spotted, there might be some more.
 - "Hide" animation used by playable characters should force their hitbox (``hbTouch``) disabled, or be set to a mode that doesn't force it back on every frame - Bakunawa Chase depends on that to work. Base game characters have that animation set to 'no defaults' mode.
+- You can be pulled out by force from your custom player states, be it by damage or other code. Make sure to account for that possibility when setting values like super armour.
 
 #### Adventure World Map notes
 
@@ -102,7 +103,7 @@ The default menu used by the game exists in a prefab called MenuInstruction, and
 
 Usually, the code activates sprites specific for given character based on character ID - however the default fallback mechanism is to simply activate nothing, which is perfect. 
 
-As i cannot predict what every mod maker wants to put in their guide, the current idea is to simply let them put in any compatible MenuInstruction gameobject in there. Unlike base game, they need not to worry about activating specific sprites - since each custom character gets their own object, its fine to simply have them all active out of the box.
+As i cannot predict what every mod maker wants to put in their guide, i let you put in any compatible MenuInstruction gameobject in there. Unlike base game, there is no need to worry about activating specific sprites - since each custom character gets their own object, its fine to simply have them all active out of the box.
 
 Important notes:
 - The game can automatically set right button icons if they are linked properly in the MenuInstruction object. It contains arrays for each button the game uses ('Button Left', 'Button Right', etc.). Every time you wish a button to be displayed in your guide, you create a sprite renderer with default icon and link it there. At runtime, the icon will be replaced with the proper button object for selected keybind.
