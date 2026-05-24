@@ -115,3 +115,13 @@ Important notes:
 Potion seller takes slots 80 - 99 for items. Because saves might still contain data from the mod even if it's removed, we just have to assume everything up to 99 is taken to not overwrite something by accident.
 
 Best not to mess with _The Gap_ between base game and PS. Since it will be always set-up by either us or Potion Seller, and both treat it as 'taken' space, this can be technically used by mods who do not wish to use FP2Lib's item space.
+
+### Challenge ID spaces
+
+Bosses and battlesphere/dojo challenges share a single semi-linear challenge space.
+
+Battlesphere challenges take the range of 0-19, dojo challenges are 20-29 (this space also includes cut races), bosses are 30-79, home run takes up 80 - 89. Everything above 90 is free real estate, and that's where modded challenges fit in.
+
+You can also technically slip into gaps in some of these spaces - boss id 30 is a functional unused slot, you can likely also repurpose the old race id space for more dojo challenges.
+
+Game hardcodes offsets into several objects - boss select uses offset of 30, home run has offset of 80. Challenges with ID higher than 19 are always treated as a race when shown in the battlesphere's challenge select.
