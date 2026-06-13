@@ -109,3 +109,9 @@ Sprite bossIcon;
 /// Return true for Unlocked, false for Locked. Leave as null in case you don't need it.
 Func<bool> CustomBossUnlockCheck;
 ```
+
+To ensure your mod doesn't load without the lib (and therefore explode horribly) you can add a bepinex dependency:
+
+```c#
+[BepInDependency("000.kuborro.libraries.fp2.fp2lib")]
+```
