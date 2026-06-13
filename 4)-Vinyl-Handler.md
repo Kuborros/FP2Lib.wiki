@@ -42,7 +42,7 @@ VinylData GetVinylDataByUid(string uid)
 ```
 Be aware that if you request a vinyl which does not exist, this method will return ``Null``.
 
-To ensure your mod doesnt load without the lib (and therefore explode horribly) you can add a bepinex dependency:
+To ensure your mod doesn't load without the lib (and therefore explode horribly) you can add a bepinex dependency:
 
 ```c#
 [BepInDependency("000.kuborro.libraries.fp2.fp2lib")]
@@ -50,6 +50,6 @@ To ensure your mod doesnt load without the lib (and therefore explode horribly) 
 
 #### Technicalities:
 
-Local database of ids is stored withing VinylStore.json file in the Bepinex config dir.
+Local database of ids is stored within VinylStore.json file in the Bepinex config dir.
 
 This data is used to show vinyls even when the mod is removed, to avoid corrupting save files on mod removal. While the library will account for manual edits to the file, it is very ill-advised to edit it by hand.
