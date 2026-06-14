@@ -115,3 +115,6 @@ To ensure your mod doesn't load without the lib (and therefore explode horribly)
 ```c#
 [BepInDependency("000.kuborro.libraries.fp2.fp2lib")]
 ```
+
+Just like with custom stages, you need to provide the actual challenge/boss scene yourself. For sparring matches, patching the existing ``RoyalPalace_Sparring`` scene is usually enough - in that case, simply patch the ArenaSpawner there to append your new challenge's data, and set a correct ID you obtained by registering the challenge. 
+This will be enough for it to function.
