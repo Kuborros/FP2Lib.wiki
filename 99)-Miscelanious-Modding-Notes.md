@@ -8,7 +8,7 @@
 - Consider how other mods will be affected by your patches. Especially prefixes that replace whole methods, or most transpilers.
 - ``UnityEngine.Random.Range()`` is a funny creature when working with ``int``, first value is inclusive, but the second is exclusive. So, ``Range(0, 2)`` is a range from 0 to 1. [Documented in the second part of this Unity Doc](https://docs.unity3d.com/560/Documentation/ScriptReference/Random.Range.html). This does not apply to floats, as shown in the provided link.
 - Game has some hardcoded values scattered along it's code. While the library tries to patch out all the ones i have spotted, there might be some more.
-- "Hide" animation used by playable characters should force their hitbox (``hbTouch``) disabled, or be set to a mode that doesn't force it back on every frame - Bakunawa Chase depends on that to work. Base game characters have that animation set to 'no defaults' mode.
+- "Hide" animation used by playable characters should force their hitbox (``hbTouch``) set to a small size (5x5 is fine), or be set to a mode that doesn't force it back on every frame - Bakunawa Chase depends on that to work. Base game characters have that animation set to 'no defaults' mode.
 - You can be pulled out by force from your custom player states, be it by damage or other code. Make sure to account for that possibility when setting values like super armour.
 
 #### Adventure World Map notes
