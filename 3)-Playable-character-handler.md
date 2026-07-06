@@ -180,6 +180,12 @@ float StatDefaultJumpStrength = 10.5f;
 /// All base-game characters use 7.5 here. Can be usually left at default.
 float StatDefaultTopSpeed = 7.5f;
 
+/// Allows you to disable swimming for a character. 
+/// This will prevent them from ever entering swimming state, instead treating the water as air. 
+/// The <code>targetWaterSurface</code> is still set, so you can still tell if you are underwater. 
+/// Water physics caused by <code>Action_SetWaterFlag</code> will also remain in effect, unless you disable them yourself (a short prefix will do the job).
+public bool disableSwimming = false;
+
 //Following objects will be explained in more detail below:
 
 /// MenuPhotoPose object with all your photo pose sprites set-up.
