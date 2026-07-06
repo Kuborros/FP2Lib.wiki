@@ -63,12 +63,19 @@ string powerupStartDescription = "You begin the stage with your character's uniq
 /// If you add your own sprites to the array, set this to their index.
 int airshipSprite = 0;
 
-/// Should the mod use it's own code and objects for all the cutscene, stage dialogue, and activator logic. 
-/// Enabling this disables automatic rerouting of all these functions to character selected in eventActivatorCharacter.
+/// Should the mod use it's own code and objects for all the cutscene and stage dialogue logic. 
+/// This includes all the cutscenes, mid-stage dialogue, and things like Sky Bridge's and Nalao Lake's special cutscenes.
+/// Enabling this disables automatic rerouting of all these functions to character selected in <c>eventActivatorCharacter</c>
 /// Use only if you know what you are doing - there are only basic checks in place, and if you don't add the needed array elements there will be red all over your console window.
 /// This is intended for *major* alterations of the game - like a complete custom story etc. where you want to do your own cutscenes in all stages.
 /// For simple edits you are *much better off* simply editing the event array in existing EventSequence object.
-bool useOwnCutsceneActivators;
+bool useOwnCutsceneActivators = false;
+
+/// Should the mod use it's own code and objects for all the parent activator logic. 
+/// Unless doing *major stage modifications* you will likely want to use the built-in ones.
+/// Enabling this disables automatic rerouting of all these functions to character selected in <c>eventActivatorCharacter</c>
+/// Basically everything in hubs is managed by these. So, again, use this only if you want to do it all by hand.
+bool useOwnParentActivators = false;
 
 /// Should the character be listed in Adventure Mode character select. Disabling this will remove them from the wheel - preexisting Adventure save files will not be locked out.
 bool enabledInAventure;
