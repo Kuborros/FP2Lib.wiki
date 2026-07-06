@@ -66,6 +66,8 @@ int airshipSprite = 0;
 /// Should the mod use it's own code and objects for all the cutscene, stage dialogue, and activator logic. 
 /// Enabling this disables automatic rerouting of all these functions to character selected in eventActivatorCharacter.
 /// Use only if you know what you are doing - there are only basic checks in place, and if you don't add the needed array elements there will be red all over your console window.
+/// This is intended for *major* alterations of the game - like a complete custom story etc. where you want to do your own cutscenes in all stages.
+/// For simple edits you are *much better off* simply editing the event array in existing EventSequence object.
 bool useOwnCutsceneActivators;
 
 /// Should the character be listed in Adventure Mode character select. Disabling this will remove them from the wheel - preexisting Adventure save files will not be locked out.
@@ -89,6 +91,7 @@ Action ItemFuelPickup;
 /// Method delegate called when useOwnCutsceneActivators is enabled, and FPEventSequence fires it's event start logic.
 /// Use this to run your own event logic. Spawn a new sequence, edit the current, anything is possible with enough code!
 /// Current instance of FPEventSequence the method was fired in is provided for convenienience as first method argument.
+/// For simple edits you are *much better off* simply editing the event array in existing EventSequence object - you can do this in a simple Postfix.
 Action<FPEventSequence> EventSequenceStart;
 
 /// ID of the *built-in* character (don't try modded ones, i can tell you right now _it will break_) which we should pretend to be for all of the event/cutscene/dialogue logic.
