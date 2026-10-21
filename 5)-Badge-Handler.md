@@ -1,5 +1,7 @@
 Classes within Badge package allow you to easily add new badges, without lots of code. They also ensure your Badge will be given a valid ID within the game and be present in selected shops.
 
+Badges are contained to each save profile separately - that means unlike vanilla where they are global, each save profile will have it's own set of badges and ids (this is caused by mods adding massive amounts of badges, and thus having to be contained).
+
 ## Usage
 
 An Badge can be registered by calling following method on ``FP2Lib.Badge.BadgeHandler``
