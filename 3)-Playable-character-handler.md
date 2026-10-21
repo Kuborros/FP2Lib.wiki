@@ -122,8 +122,9 @@ Predicate<ParentActivator> ParentActivatorTrigger;
 /// Not used if useOwnCutsceneActivators is set to True.      
 FPCharacterID eventActivatorCharacter;
 
-/// Gender of your character, for purpose of dialogue and other mod logic. 
-/// Defaults to Non-Binary, which implies avoiding gendered pronouns.
+/// Gender identity of your character, for purpose of dialogue and other mod logic. 
+/// By default it changes how the Battlesphere Announcer refers to your character. Other mods might use it to change dialogue.
+/// Defaults to Non-Binary they/them which should avoid gendered lines.
 CharacterGender Gender;
 
 /// Element your character represents. 
@@ -212,6 +213,12 @@ float StatDefaultTopSpeed = 7.5f;
 /// The <code>targetWaterSurface</code> is still set, so you can still tell if you are underwater. 
 /// Water physics caused by <code>Action_SetWaterFlag</code> will also remain in effect, unless you disable them yourself (a short prefix will do the job).
 bool disableSwimming = false;
+
+/// Lets you define a custom scene which should be played after beating Merga (no time capsules) or Bakunawa Fusion (with time capsules).
+/// Default is "Cutscene_Ending2" which will play the usual ending sequence for you.
+/// Yes, "Ending2". Ending1 does not exist, seemingly being cut somewhere before release.
+/// For individual controls, you can also modify this value at runtime in its respective objects.
+string endingScene = "Cutscene_Ending2";
 
 //Following objects will be explained in more detail below:
 
