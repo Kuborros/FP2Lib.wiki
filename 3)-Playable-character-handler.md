@@ -280,7 +280,7 @@ It needs following components:
 
 #### Notes:
 
-- "Hide" animation used by playable characters should force their hitbox (hbTouch) disabled, or be set to a mode that doesn't force it back on every frame - Bakunawa Chase depends on that to work. Base game characters have that animation set to 'no defaults' mode.
+- "Hide" animation used by playable characters requires a special micro hitbox - Bakunawa Chase depends on it being smaller than the ship's hitbox. You can't just *disable* the hitbox however, because BFF2000 expects it to exist to trigger the star card.
 
 #### Technicalities:
 
