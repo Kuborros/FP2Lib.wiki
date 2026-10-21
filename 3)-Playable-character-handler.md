@@ -66,7 +66,7 @@ int airshipSprite = 0;
 /// Should the mod use it's own code and objects for all the cutscene and stage dialogue logic. 
 /// This includes all the cutscenes, mid-stage dialogue, and things like Sky Bridge's and Nalao Lake's special cutscenes.
 /// Enabling this disables automatic rerouting of all these functions to character selected in <c>eventActivatorCharacter</c>
-/// Use only if you know what you are doing - there are only basic checks in place, and if you don't add the needed array elements there will be red all over your console window.
+/// Use only if you know what you are doing - there are only basic checks in place, and if you don't add the needed array elements there will be red all over your console window. For example, you *will* need to extend arrays in object dealing with Sky Bridge cutscenes.
 /// This is intended for *major* alterations of the game - like a complete custom story etc. where you want to do your own cutscenes in all stages.
 /// For simple edits you are *much better off* simply editing the event array in existing EventSequence object.
 bool useOwnCutsceneActivators = false;
@@ -77,11 +77,11 @@ bool useOwnCutsceneActivators = false;
 /// Basically everything in hubs is managed by these. So, again, use this only if you want to do it all by hand.
 bool useOwnParentActivators = false;
 
-/// Should the character be listed in Adventure Mode character select. Disabling this will remove them from the wheel - preexisting Adventure save files will not be locked out.
+/// Should the character be listed in Adventure Mode character select. Disabling this will remove them from the wheel - preexisting Adventure save files will not be locked out. Character Change mod will by default not allow switching to the character in Adventure mode with it disabled.
 bool enabledInAventure;
 
 /// Should the character be listed in Classic Mode character select. Good for characters you want injected into game code, but not available to manually choose. (Defaults to true)
-bool enabledInClassic
+bool enabledInClassic;
 
 /// Method delegate which will get called on <c>Action_Character_AirMoves</c> in <c>FPPlayer</c>
 /// Perform all your airtime player logic here.
@@ -99,7 +99,24 @@ Action ItemFuelPickup;
 /// Use this to run your own event logic. Spawn a new sequence, edit the current, anything is possible with enough code!
 /// Current instance of FPEventSequence the method was fired in is provided for convenienience as first method argument.
 /// For simple edits you are *much better off* simply editing the event array in existing EventSequence object - you can do this in a simple Postfix.
+/// Only called when EventSequenceTrigger Predicate defined below is not set.
 Action<FPEventSequence> EventSequenceStart;
+
+/// Predicate called when <c>useOwnCutsceneActivators</c> is enabled, and <c>FPEventSequence</c> fires it's logic to check if you are playing as it's set character.
+/// In Classic Mode, this is checked when the object starts, and on the collision loop. In Adventure, only the collision loop is checked.
+/// Return <c>true</c> to match the object to your character. The subsequent checks are still ran if matched.
+/// Basically, you are answering the question - "should this sequence activate for this character".
+/// You can also use this to run your own event logic - likely by gutting out it's contents and replacing them with your own version (or instancing a new one). Or, you can just mix and match existing ones belonging to different characters.
+/// Current instance of <c>FPEventSequence</c> the method was fired in is provided for convenienience as first method argument.
+/// Because of this method being called quite often, avoid running too heavy code in it every time it's fired. You can cache results when needed.
+Predicate<FPEventSequence> EventSequenceTrigger;
+
+/// Predicate called when <c>useOwnCutsceneActivators</c> is enabled, and <c>ParentActivator</c> starts.
+/// Return <c>true</c> to match the object to your character.
+/// Basically, you are answering the question - "should this object be active for this character". Other logic like story flags remains intact.
+/// In simplest form, you can filter out exactly what activators you want on a given stage, mixing and matching characters as needed.
+/// Current instance of <c>ParentActivator</c> the method was fired in is provided for convenienience as first method argument.
+Predicate<ParentActivator> ParentActivatorTrigger;
 
 /// ID of the *built-in* character (don't try modded ones, i can tell you right now _it will break_) which we should pretend to be for all of the event/cutscene/dialogue logic.
 /// Not used if useOwnCutsceneActivators is set to True.      
