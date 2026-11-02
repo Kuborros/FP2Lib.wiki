@@ -51,6 +51,6 @@ To ensure your mod doesnt load without the lib (and therefore explode horribly) 
 
 #### Technicalities:
 
-Local database of ids is stored withing BadgeStore.json file in the Bepinex config dir.
+Local database of ids is stored withing BadgeStore.json file in the current save profile.
 
 This data is used to show badges even when the mod is removed, to avoid corrupting save files on mod removal. While the library will account for manual edits to the file, it is quite ill-advised to edit it by hand.
